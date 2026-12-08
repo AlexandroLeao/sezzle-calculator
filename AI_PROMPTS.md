@@ -10,7 +10,7 @@ The project briefs in this document are **editorially consolidated English resta
 | --- | --- |
 | Candidate — project direction | Define scope, technical preferences and visual direction; authorize changes; review the delivered experience and approve release |
 | ChatGPT — engineering assistance | Requirements analysis, Go baseline, engineering contract, repository setup, independent review, hosting, targeted refinements and documentation |
-| Codex — implementation agent | Execute the full-stack MVP contract, implement React and integration, and verify the application |
+| Codex — implementation agent | Implement and verify the full-stack MVP, then audit and consolidate repository documentation in a separate maintenance task |
 | ChatGPT image generation | Create the candidate-approved pixel-art calculator icon |
 
 Engineering priorities: correctness, clarity, maintainability and testability before optional features; minimal dependencies; reproducible verification; scoped Git changes; accurate reporting; no unnecessary paid infrastructure.
@@ -79,9 +79,13 @@ Engineering priorities: correctness, clarity, maintainability and testability be
 
 **Execution:** ChatGPT reorganized this record and created a prompt-evidence index. This is a documentation-only change, not another Codex execution or a modification of the application.
 
+### SZ-09 — Documentation maintenance
+
+Codex audited the repository at `a41411517943b8962b7cb3b91bca6bbdf1630d71`, corrected the active guides against source, preserved the historical artifacts and captured current screenshots from a locally running application. The maintenance work changed documentation and screenshot assets. Owner review of SZ-09 is pending. [Exact maintenance prompt](docs/SZ-09-launch.md) · [Verification](docs/VERIFICATION.md)
+
 ## 3. Prompt transparency
 
-One Codex implementation task was reported by the candidate. Its exact launch prompt and complete referenced specification remain unchanged. ChatGPT was used across multiple stages; image generation was also used. The professional briefs above summarize actual direction and do not imply that these rewritten texts were sent to the tools.
+SZ-01 is the reported Codex full-stack implementation task. Its launch prompt and referenced specification remain unchanged. SZ-09 is a separate, executed documentation maintenance task. ChatGPT was used across multiple stages; image generation was also used. The professional briefs above summarize actual direction and do not imply that these rewritten texts were sent to the tools.
 
 See the [original prompt record and exact execution artifacts](docs/AI_PROMPT_RECORD.md). Proposed contingency prompts are not listed as executed tasks.
 

@@ -1,27 +1,21 @@
-# Calculator — engineering instructions
+# Calculator engineering instructions
 
-## Authority and scope
-- This is a junior software engineer take-home: a React client consuming a Go REST microservice. Correctness, clarity, maintainability and tests outrank extras. Target approximately 2–4 hours of active work; report actual effort honestly, never fabricate timestamps or evidence.
-- Required operations: add, subtract, multiply, divide. Approved optional operations: power, square root, percentage. Keyboard support is approved; history/theme switching are deferrable and must not delay required work. No database, authentication, analytics, external APIs, cloud provisioning or additional services.
-- Source of truth: `docs/API.md` (contract), `docs/DESIGN.md` (design), `docs/CHECKPOINT.md` (current evidence), `README.md` (reviewer instructions). The initial Go service is implemented and tested; inspect it before making changes. Do not rewrite working code without a demonstrated reason.
-- Use React, TypeScript, Vite, CSS Modules, Vitest and React Testing Library; Go standard library, go test and httptest; ESLint, Prettier, npm lockfile; GitHub Actions; Docker/Compose if time allows. Use supported stable versions available in the actual environment, pin reproducible dependency versions, and record prerequisites. Avoid unnecessary libraries, Redux, UI kits, elaborate architecture and speculative abstractions.
-- English UI, code, comments, documentation, commits and PRs. Code should be idiomatic, typed, readable and easy for the owner to explain.
+## Scope and architecture
 
-## Engineering invariants
-- Go is the sole arithmetic authority. All actual calculations, including unary operations and chained calculations, must use the REST API. No eval, local mathematical fallback or fake API results. Frontend handles input, display formatting and UX state only.
-- Keep API compatibility with docs/API.md. Change implementation and contract together only when justified. Do not expose stack traces, credentials or private application links. Same-origin Vite proxy in dev and reverse proxy for Docker. No wildcard CORS. Relative browser API URLs, not localhost hardcoded in production bundle.
-- Test binary/unary operations, invalid inputs, zero division, negative root, nonfinite results, keyboard input, decimal and sign handling, loading/errors, recovery, stale responses, accessibility and responsive layout. Use mocked fetch in frontend unit tests and actual server smoke checks to prove integration. Unit tests alone do not prove browser integration.
-- Keep controls semantic and labeled; keyboard focus visible; support prefers-reduced-motion; mobile target sizes at least 44px where practical. Do not sacrifice contrast to visual styling.
-- No secrets, candidate emails, private assessment URLs, personal information or third-party reference images in repository, logs, screenshots or PRs. Use original CSS visuals and licensed assets only. Do not fabricate completion or pass status.
+- Maintain the existing calculator and its seven operations. Get owner authorization before expanding product scope, introducing dependencies or changing infrastructure. Persistence, authentication, analytics, external arithmetic APIs and additional services are outside the current scope.
+- Go owns arithmetic through the REST API, including unary operations and chained calculations. Keep React responsible for input, display and request state. Use relative browser URLs and same-origin routing. Preserve the [API contract](docs/API.md) and avoid local arithmetic fallbacks or permissive CORS.
+- Keep the Go standard-library backend and the React, TypeScript, Vite and CSS Modules frontend simple and typed. Use English for repository-facing code, documentation, commits and pull requests.
+- Preserve semantic controls, accessible names, visible keyboard focus, reduced-motion support and usable touch targets.
 
-## Git and handoff
-- Inspect git status first. Work on a scoped branch `feat/calculator-mvp` (create if absent); do not overwrite existing work. Keep reviewable semantic commits; no force pushes, destructive git operations, uncontrolled merge or deployment. If remote exists and credentials/permission work, push branch and open a PR only if explicitly requested in the task. Do not merge main without Alexandro's approval. No public repository visibility change without his approval.
-- Update docs/CHECKPOINT.md at each handoff with exact commands/results, paths, known issues and next action. Keep raw coverage reports reproducible, summarize real results and scope; never claim CI or Docker passed unless executed. Do not chase arbitrary coverage numbers through artificial tests.
-- Record each actual AI prompt verbatim or link its exact preserved record, tool and scope in AI_PROMPTS.md or its linked prompt evidence index; clearly label editorial summaries as such, with status and human validation accurately labeled. Never invent prompts, omit substantive AI contribution, or include credentials. If a prompt contains a secret, explicitly redact only the secret. The initial backend was generated and tested by ChatGPT; candidate review is still pending.
-- Prioritize mandatory requirements and integration, then optional Docker/CI and visual refinement. If environment blocks dependency installs or checks, continue safe tasks, state exact blocker and do not pretend success. Keep reports concise and factual.
+## Tests and documentation
 
-## Owner-authorized SZ-04 demo exception
-- One Render Free Web Service for the calculator demonstration is authorized, subject to workspace confirmation and included quota. No database, paid resource, custom domain, other service, repository visibility change or main merge. Preserve local Compose; root Dockerfile is the separate hosted path. Verify exact-head CI and live HTTPS before claiming deployment success. See docs/DEPLOYMENT.md.
+- Inspect the working tree and reproduce defects before changing behavior. Use focused regression tests for changes to calculation rules, validation, state or transport. Use real HTTP and browser checks when changing routing, packaging or UI.
+- Run the applicable commands in [Verification](docs/VERIFICATION.md). Attribute results to the revision and environment tested. Keep generated artifacts out of Git and report missing checks explicitly.
+- Update the relevant source of truth when changing behavior. The [README](README.md) is the entry point. Use [API](docs/API.md) for the contract, [Design](docs/DESIGN.md) for rationale, [Deployment](docs/DEPLOYMENT.md) for delivery and [Release](docs/RELEASE.md) for acceptance. Preserve historical evidence and exact prompts.
+- Record substantive AI assistance, the tool and scope, and actual prompts verbatim or through exact links in [AI disclosure](AI_PROMPTS.md). Label summaries, proposed work, verified results and human review accurately.
 
-## Closing state (SZ-07)
-- Implementation and hosting complete; owner approved the project. Earlier pending statuses are historical. See docs/RELEASE.md. Future changes require scoped branches from main, exact-head verification and owner authorization before merge/deploy. Source visibility and assessment submission require separate approval.
+## Git, privacy and authorization
+
+- Work on a scoped branch from the appropriate current base, usually `main`. Preserve existing changes and use reviewable semantic commits. Avoid force pushes, history rewrites and destructive Git operations.
+- Push branches and open pull requests only with authorization. Obtain separate owner approval before merging, deploying, provisioning resources, changing service configuration or billing, granting access, changing repository visibility or submitting an assessment. Historical approvals apply to the work they covered.
+- Keep credentials, personal data, private preview or recruiting links and private reference assets out of commits, logs, screenshots and pull requests. Use original or appropriately licensed assets. Avoid exposing stack traces or internal details in application errors.

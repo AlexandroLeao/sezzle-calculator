@@ -1,4 +1,6 @@
-# SZ-02 — Independent engineering review
+# Historical SZ-02 engineering review
+
+This record describes PR #1 at the time of review. For subsequent acceptance and checks, see [Release](RELEASE.md) and [Verification](VERIFICATION.md).
 
 Reviewed December 8, 2026 by ChatGPT, using GitHub source, commit comparison, workflow job results/logs and committed screenshots. Reviewed implementation: `d783cf25178d8d308070fe2cf7e4e744760714e5` (PR #1). This is an AI-assisted review, not candidate acceptance, a fresh runtime execution or a formal security/accessibility certification.
 
@@ -21,4 +23,4 @@ If an acceptance defect is reproduced, fix only the affected behavior, add regre
 
 ## Superseding review
 
-The SZ-02 findings above are historical. See [release review](RELEASE.md) and the release section of [verification](VERIFICATION.md) for current owner acceptance and CI. PRs #1 and #2 were merged with owner authorization; the Free demo is live. Reviewer access and assessment submission remain pending.
+The SZ-02 findings above are historical. See [release review](RELEASE.md) and [verification](VERIFICATION.md) for subsequent owner acceptance and CI. PRs #1 and #2 were merged with owner authorization; the Free demo is live. Reviewer access and assessment submission remain pending.

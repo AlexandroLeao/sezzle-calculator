@@ -1,15 +1,17 @@
-# Engineering checkpoint — 2026-12-08
+# Historical engineering checkpoint — 2026-12-08
+
+Entries capture the state and next steps at each milestone. See [Release](RELEASE.md) for acceptance and [Verification](VERIFICATION.md) for subsequent checks.
 
 ## Implemented by ChatGPT (local Linux environment)
 - Stateless Go service: seven operations, finite operands/results, JSON API, input/error validation, request-size limit, health endpoint, timeouts and graceful shutdown.
 - 21 arithmetic and 19 HTTP table-driven test scenarios; all passed.
 - Go 1.23.2: `gofmt -w .`; `go test -coverprofile=coverage.out ./...`; `go tool cover -func=coverage.out`; `go vet ./...`; `go build ./...`; `go test -race ./...` — all executed successfully.
-- Statement coverage: calculator package 96.2%, HTTP package 100.0%, all Go packages 80.2% (server entrypoint main untested). See `docs/backend-coverage-initial.txt` for actual output.
-- Compiled server was launched on a temporary loopback port; four actual HTTP smoke checks passed (health, multiplication, square root and division by zero). See backend-coverage-initial.txt. Contract and engineering/design guidelines recorded. No external runtime, frontend, CI or Docker checks yet. GitHub account verified; at that earlier checkpoint, repository had not yet been created or pushed. Human validation pending.
+- Statement coverage: calculator package 96.2%, HTTP package 100.0%, all Go packages 80.2% (server entrypoint main untested). See the [raw baseline output](backend-coverage-initial.txt).
+- Compiled server was launched on a temporary loopback port; four actual HTTP smoke checks passed (health, multiplication, square root and division by zero). See the [raw baseline output](backend-coverage-initial.txt). Contract and engineering/design guidelines recorded. No external runtime, frontend, CI or Docker checks yet. GitHub account verified; at that earlier checkpoint, repository had not yet been created or pushed. Human validation pending.
 
 ## Historical next steps (before SZ-01)
 1. Owner opens the already imported repository in Codex. No manual ZIP import is necessary.
-2. Codex reads AGENTS.md and the contract/design, reruns backend checks and implements the complete React/TypeScript MVP, tests, integration, README and if possible Docker/CI. Exact task: docs/CODEX_PROMPT_01.md.
+2. Codex reads AGENTS.md and the contract/design, reruns backend checks and implements the complete React/TypeScript MVP, tests, integration, README and if possible Docker/CI. Exact task: [Engineering Execution Contract v2.0](CODEX_PROMPT_01.md).
 3. Review evidence and screenshots; fix real issues in one targeted second pass, verify integration and reviewer access, request approval before merge and assessment submission.
 
 ## Decisions and limits

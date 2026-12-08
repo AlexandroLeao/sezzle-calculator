@@ -1,45 +1,33 @@
-# Optional hosted demonstration (Render)
+# Running and hosting Calculator
 
-The owner authorized one free public application demo, not publication of the repository or a merge. The existing local React/Vite + Go and Compose paths remain unchanged. The root multi-stage Dockerfile builds React and Go separately and copies the compiled binary and static client into one non-root scratch image. Go optionally serves the built client with STATIC_DIR; the REST handler and arithmetic are unchanged. This keeps same-origin requests and avoids independent cold starts. No secrets, database or external runtime dependencies.
+| Path | Frontend | API | Default entry point |
+| --- | --- | --- | --- |
+| Native development | Vite dev server | Go via Vite proxy | http://localhost:5173 |
+| Local Compose | Nginx with compiled frontend | Private Go container | http://localhost:8088 |
+| Single-service image | Compiled frontend served by Go | Same Go process | Port 10000 inside container |
 
-## Local image check
+See the [README](../README.md#getting-started) for native and Compose commands. Native Go listens on port 8080 unless `PORT` is set. `API_PROXY_TARGET` is a Vite server setting and defaults to `http://127.0.0.1:8080`. Compose publishes only Nginx on loopback and forwards `/api/` and `/healthz` to the Go service.
+
+## Single-service image
+
+The root Dockerfile builds the frontend and the Go binary separately, then packages both into a non-root scratch image. It sets `STATIC_DIR=/web` and `PORT=10000`. Run these commands from the repository root with Docker and Node.js 24. Wait for the container's health endpoint before running the smoke test.
 
 ```sh
 docker build -t calculator-demo .
 docker run --rm -d --name calculator-demo -p 127.0.0.1:18088:10000 calculator-demo
+curl -fsS http://127.0.0.1:18088/healthz
 node scripts/hosted-smoke.mjs http://127.0.0.1:18088
 docker stop calculator-demo
 ```
 
-Use Node 24. CI runs this smoke against the actual image and checks HTML, bundled CSS/JS, health, seven operations and expected JSON errors. Browser acceptance is separate.
+For diagnosis with a locally built frontend, Go can serve `frontend/dist` through an absolute `STATIC_DIR` without Docker. [Verification procedures](VERIFICATION.md)
 
-## Render settings
+## Existing Render demo
 
-- Git provider: connected private repository AlexandroLeao/sezzle-calculator.
-- Branch: feat/calculator-mvp until owner-approved merge; then select main after confirming the same implementation and CI.
-- Name: sezzle-calculator (subject to availability).
-- Runtime: Docker; context: repository root; Dockerfile: ./Dockerfile.
-- Compute: Free only; region: Virginia proposed (no dependent services).
-- Health check: /healthz; PORT defaults to 10000 in image, Render may supply PORT.
-- Auto-deploy: off initially; no paid add-ons or custom domain. Do not enable billable overages.
-- Connect Git provider in Dashboard if repo access is missing. Never make source public merely to connect Render.
+The [public demonstration](https://sezzle-calculator-oxfr.onrender.com) is separate from the private source repository. The Free tier can sleep after inactivity and take about a minute to wake. [Render Free documentation](https://render.com/docs/free)
 
-Free is a demonstration tier, not a production SLA. It spins down after 15 minutes idle, can take about a minute to wake and consumes shared quotas. See https://render.com/docs/free and inspect included usage before provisioning.
+The SZ-07 release record identifies deployment `dep-dcc4i159el5s73acua80` at `45cd7f61059a7af146a87217b687c9b083d5f910`. Its last recorded configuration was a Free Docker web service in Virginia, built from the repository root and manually deployed from `feat/calculator-mvp` with auto-deploy off. SZ-09 verified the public HTTPS workload and `/healthz`. Current provider settings and deployed SHA require Render workspace access. The provider's configured health-check path and shared quota remain unverified.
 
-## Verification
+Future authorized application deploys should use the reviewed `main` revision and confirm CI, the live deploy SHA and external HTTP behavior. Changes limited to documentation do not require rebuilding or deploying unchanged runtime code.
 
-Local Go 1.23.2: 40 existing plus 12 new named subtests, race tests, vet and build passed; webui coverage 100%, Go overall 80.0%, arithmetic 96.2%, HTTP 100%. Compiled listener served fixture HTML/JS, health and seven operations. Fixtures are not the React production build. Docker unavailable locally. New hosted-image CI is pending until observed. No Render service created because workspace confirmation is required.
-
-Before announcing a URL, confirm exact deployment SHA and live status, run hosted-smoke against HTTPS, verify browser desktop/mobile, console/network and keyboard, document results and obtain owner acceptance. Stop if billing or security issues arise. No submission, source visibility change or main merge without separate approval.
-
-## Initial live deployment and responsive correction
-
-Render service `sezzle-calculator` was created in the owner-confirmed workspace on the Free plan, Virginia, auto-deploy off. Initial deploy `dep-dcc46vt6e07s73bncto0` is live at https://sezzle-calculator-oxfr.onrender.com on `d30ddaca1801e4549d2c2ff8195d847f5e6a2bb1`. The push and PR workflows passed (48122245401 and 48122258084), including the actual hosted image. The owner opened the demo and reported vertical scrolling at a short desktop viewport; SZ-05 adds compact height-aware CSS and real-browser CI checks. The correction is not live until the updated deploy is verified. Current monthly quota/billing settings and HTTP health-check configuration are not independently confirmed; no paid resources requested.
-
-## SZ-06 polish
-
-The owner confirmed the corrected layout in the hosted browser and requested a minimal favicon and removal of the visible keyboard hint. The optimized PNG is served through the existing `/assets/` route; both Vite and Docker package it. No backend route change is needed. The Render service stays Free with manual deployment; the existing source branch remains the deployment source until explicitly changed. Verify the exact new commit and CI before triggering a deploy. The previous responsive version was confirmed live; new favicon verification is pending until the new deploy completes.
-
-## Current deployment (SZ-07)
-
-Render deploy dep-dcc4i159el5s73acua80 is live at https://sezzle-calculator-oxfr.onrender.com on tested SHA 45cd7f61059a7af146a87217b687c9b083d5f910, merged at `8e485125b043e93a085ff712790ce96aa16edca2`. Main CI passed. Earlier pending statuses are historical. Free service, Virginia, manual deployment from feat/calculator-mvp retained. The application's /healthz is available in the tested image; provider health-check configuration and shared quota not independently confirmed. Direct external HTTPS from the review environment failed DNS. Owner approved the project generally. Documentation-only updates require no redeploy of identical runtime code. For future code changes, configure deployment source from main before deploying. No repository visibility change or submission.
+[Historical provisioning and rollout record](https://github.com/AlexandroLeao/sezzle-calculator/blob/a41411517943b8962b7cb3b91bca6bbdf1630d71/docs/DEPLOYMENT.md) · [Release and reviewer access](RELEASE.md)

@@ -8,6 +8,7 @@ This index complements [AI-assisted engineering — project direction and execut
 | --- | --- | --- |
 | Codex | [Exact launch prompt](SZ-01-launch.md) | One reported full-stack implementation task |
 | Codex | [Engineering Execution Contract v2.0](CODEX_PROMPT_01.md) | Complete specification referenced by that task |
+| Codex | [Exact SZ-09 maintenance prompt](SZ-09-launch.md) | Documentation audit and consolidation with fresh verification |
 | ChatGPT | [Original disclosure at immutable revision 45ed044](https://github.com/AlexandroLeao/sezzle-calculator/blob/45ed0448153a83502e0c9ea86ec094ae346daee2/AI_PROMPTS.md) | Recorded original candidate instructions in Portuguese and associated outcomes through SZ-07 |
 | ChatGPT image generation | [Original image-generation instruction at revision 45ed044](https://github.com/AlexandroLeao/sezzle-calculator/blob/45ed0448153a83502e0c9ea86ec094ae346daee2/AI_PROMPTS.md#image-generation--favicon) | Favicon creation |
 
