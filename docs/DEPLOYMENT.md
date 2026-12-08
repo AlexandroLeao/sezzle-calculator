@@ -26,7 +26,7 @@ For diagnosis with a locally built frontend, Go can serve `frontend/dist` throug
 
 The [public demonstration](https://sezzle-calculator-oxfr.onrender.com) is separate from the private source repository. The Free tier can sleep after inactivity and take about a minute to wake. [Render Free documentation](https://render.com/docs/free)
 
-The SZ-07 release record identifies deployment `dep-dcc4i159el5s73acua80` at `45cd7f61059a7af146a87217b687c9b083d5f910`. Its last recorded configuration was a Free Docker web service in Virginia, built from the repository root and manually deployed from `feat/calculator-mvp` with auto-deploy off. SZ-09 verified the public HTTPS workload and `/healthz`. Current provider settings and deployed SHA require Render workspace access. The provider's configured health-check path and shared quota remain unverified.
+On December 8, 2026, a read-only Render check confirmed deployment `dep-dcc4i159el5s73acua80` was live at `45cd7f61059a7af146a87217b687c9b083d5f910`. The service uses the Free Docker plan in Virginia, builds from the repository root, tracks `feat/calculator-mvp`, and has auto-deploy disabled. No custom health-check path is configured; `/healthz` remains available. The public page and health endpoint were independently reachable during the submission-readiness review. A Git comparison against `c4ab0fe7aea3c6ea8cf979d94c4976c273aef4dd` showed only documentation and screenshot changes since the deployed revision. The shared Free-tier quota was not checked.
 
 Future authorized application deploys should use the reviewed `main` revision and confirm CI, the live deploy SHA and external HTTP behavior. Changes limited to documentation do not require rebuilding or deploying unchanged runtime code.
 

@@ -10,7 +10,7 @@ A retro-futuristic calculator with a responsive React and TypeScript keypad and 
 
 ## Getting started
 
-Clone the private repository from a GitHub account with source access.
+Clone the repository (GitHub access is required if the repository is private).
 
 ```sh
 git clone https://github.com/AlexandroLeao/sezzle-calculator.git
