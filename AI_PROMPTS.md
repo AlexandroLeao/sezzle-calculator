@@ -83,6 +83,10 @@ Engineering priorities: correctness, clarity, maintainability and testability be
 
 Codex audited the repository at `a41411517943b8962b7cb3b91bca6bbdf1630d71`, corrected the active guides against source, preserved the historical artifacts and captured current screenshots from a locally running application. The maintenance work changed documentation and screenshot assets. The owner subsequently authorized Codex to publish and merge SZ-09 once the exact-head checks passed. The same finalization order requires remote main verification and preserves the scope of the documentation maintenance. [Exact finalization authorization](docs/SZ-09-finalization.md) [Exact maintenance prompt](docs/SZ-09-launch.md) · [Verification](docs/VERIFICATION.md)
 
+### Submission-readiness review
+
+The candidate requested a final critical review against the original assessment email and authorized documentation-only corrections for submission readiness. ChatGPT inspected the source, configuration, main CI logs, deployment metadata and public page/health endpoint, checked the available commit diffs for recognizable credential patterns, and reconciled the deliverables against the recruiter's instructions. The exact candidate requests are recorded in [Prompt evidence](docs/AI_PROMPT_RECORD.md#submission-readiness-review). This is review and documentation maintenance, not an additional Codex execution or a claim of independent human implementation.
+
 ## 3. Prompt transparency
 
 SZ-01 is the reported Codex full-stack implementation task. Its launch prompt and referenced specification remain unchanged. SZ-09 is a separate, executed documentation maintenance task. ChatGPT was used across multiple stages; image generation was also used. The professional briefs above summarize actual direction and do not imply that these rewritten texts were sent to the tools.

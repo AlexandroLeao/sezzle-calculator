@@ -1,5 +1,11 @@
 # Verification
 
+## Submission-readiness review — December 8, 2026
+
+The [main CI run](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48137751732) at `c4ab0fe7aea3c6ea8cf979d94c4976c273aef4dd` passed all three jobs. Logs confirm 30 frontend tests, unchanged coverage figures below, successful Go race tests, formatting, vet and builds, and zero npm vulnerabilities reported at install time. The actual single-service Docker image passed the HTTP smoke test (all seven operations and expected errors) and Chromium layout checks across six viewports and four states. [Backend](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48137751732/job/147730733632) · [Frontend](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48137751732/job/147730733840) · [Hosted image](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48137751732/job/147730733113)
+
+The final review also confirmed the public calculator page rendered all 22 keys and `/healthz` returned `{"status":"ok"}` over HTTPS. Render reported the previously recorded deployment live; see [Deployment](DEPLOYMENT.md). This was a fresh reachability check, not a new full live arithmetic or manual accessibility test. No local Compose rebuild was performed in this review. The original assessment email was checked against the implemented requirements in [Release](RELEASE.md).
+
 ## SZ-09 documentation audit — December 8, 2026
 
 Local checks ran against the application at main revision `a41411517943b8962b7cb3b91bca6bbdf1630d71` with Go 1.25.5, Node.js 24.22.3, npm 11.19.1, Chromium 156.0.8078.79 and Playwright Core 1.65.2. The audit changes only documentation and screenshots. The [exact-base CI run](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48131739381) passed the backend, frontend and hosted-demo jobs. For final delivery, the documentation pull request and the main branch each retain revision-specific workflow results. [Verify workflow](https://github.com/AlexandroLeao/sezzle-calculator/actions/workflows/verify.yml)
