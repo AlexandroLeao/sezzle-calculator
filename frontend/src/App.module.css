@@ -223,3 +223,58 @@
     transition: none;
   }
 }
+
+/* Fit the complete device into short browser viewports without clipping.
+   Extremely short or zoomed viewports retain natural scrolling. */
+@media (max-height: 740px) {
+  .stage {
+    padding-block: 12px;
+    gap: 10px;
+  }
+
+  .device {
+    padding-block: 12px 14px;
+  }
+
+  .header {
+    min-height: 30px;
+    padding-bottom: 5px;
+  }
+
+  .bezel {
+    padding: 6px;
+  }
+
+  .lcd {
+    min-height: 100px;
+    padding-block: 7px 5px;
+  }
+
+  .value,
+  .error {
+    min-height: 38px;
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
+  }
+
+  .value[data-long='true'] {
+    padding-top: 4px;
+    font-size: clamp(1.05rem, 4.5vw, 1.4rem);
+  }
+
+  .error {
+    font-size: 1.65rem;
+  }
+
+  .message {
+    min-height: 30px;
+  }
+
+  .keypad {
+    margin-top: 12px;
+    gap: 6px;
+  }
+
+  .key {
+    min-height: clamp(44px, 7svh, 48px);
+  }
+}

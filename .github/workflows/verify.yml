@@ -53,6 +53,8 @@ jobs:
           node-version: '24.22.3'
       - name: Build single-service demo
         run: docker build -t calculator-demo:ci .
+      - name: Install isolated browser test tooling
+        run: npm install --prefix "$RUNNER_TEMP/calculator-browser" --no-save --package-lock=false playwright-core@1.65.2
       - name: Verify actual image
         run: |
           set -eu
@@ -63,3 +65,4 @@ jobs:
             sleep 1
           done
           node scripts/hosted-smoke.mjs http://127.0.0.1:18088
+          PLAYWRIGHT_CORE_DIR="$RUNNER_TEMP/calculator-browser/node_modules/playwright-core" CHROME_BIN="$(command -v google-chrome)" node scripts/layout-smoke.mjs http://127.0.0.1:18088

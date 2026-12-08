@@ -45,3 +45,9 @@ The user appended the Codex implementation handoff (see PR #1 and docs/VERIFICAT
 > chat o que você puder fazer diretamente tem minha autorização, pode executar o que for necessario apenas se certifique de seguir o padrão profissional de engenharia de software do projeto, o que você não conseguir realizar diretamente pode me passar o passo a passo, e oque fazer sentido para o codex realizar você passa o prompt completo e detalhado
 
 Context: the private preview returned 403 and the candidate requested a hosted demo. ChatGPT verified previous CI, implemented optional static hosting, Docker packaging, routing tests, hosted smoke CI and deployment documentation; ran local Go and fixture HTTP checks. Workspace confirmation and actual image/live/browser verification pending. No human implementation or approval claimed.
+
+## ChatGPT — SZ-05 short-viewport refinement
+
+> muito bom chat, podemos corrigir só para que não seja necessário rolar para baixo, que todo o conteudo já apareça na tela sem precisar rolar para baixo, veja se está tudo ok realize o que puder realizar, tem minha autorização para merge se necessario e para atualizar o que for necessário, o que eu puder fazer diretamente você me passa o passo a passo e o que o codex puder fazer você cria o prompt completo para ele executar seguindo nosso padrão profissional de engenharia de software
+
+Owner supplied a screenshot of the live application, approved its visual direction and identified vertical overflow. ChatGPT inspected the live deployment and CSS and implemented a compact height-based layout plus browser regression checks. No arithmetic change or unobserved test result claimed. Final acceptance is pending.
