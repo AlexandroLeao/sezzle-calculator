@@ -25,5 +25,10 @@ Result: ChatGPT reread the original assessment requirements, checked GitHub repo
 
 Result: ChatGPT inspected the existing starter archive, API contract, Go implementation, engineering rules and previous task, then expanded the Codex execution contract. No new implementation or test execution is claimed in this revision.
 
+### 6. Import the starter directly to GitHub
+> chat eu criei o repositorio, pode conferir se está tudo ok. eu não coloquei o zip que você criou ainda, você não consegue realizar essas questões diretamente e ver somente o que eu realmente devo fazer e o codex?
+
+Result: ChatGPT verified the private repository, imported the exact v2.0 starter files into GitHub, verified Git blob hashes and reran local backend tests, coverage, vet and build. No frontend implementation or human review is claimed.
+
 ## Codex
 - Prepared (not yet executed): [first implementation task (v2.0, supersedes the prepared v1)](docs/CODEX_PROMPT_01.md). Upon execution, record the exact launch message, tool, actual results and any follow-up prompts here. Do not label prepared prompts as executed until they have been used.

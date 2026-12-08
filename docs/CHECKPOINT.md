@@ -5,10 +5,10 @@
 - 21 arithmetic and 19 HTTP table-driven test scenarios; all passed.
 - Go 1.23.2: `gofmt -w .`; `go test -coverprofile=coverage.out ./...`; `go tool cover -func=coverage.out`; `go vet ./...`; `go build ./...`; `go test -race ./...` — all executed successfully.
 - Statement coverage: calculator package 96.2%, HTTP package 100.0%, all Go packages 80.2% (server entrypoint main untested). See `docs/backend-coverage-initial.txt` for actual output.
-- Compiled server was launched on a temporary loopback port; four actual HTTP smoke checks passed (health, multiplication, square root and division by zero). See backend-coverage-initial.txt. Contract and engineering/design guidelines recorded. No external runtime, frontend, CI or Docker checks yet. GitHub account verified; repository not created or pushed. Human validation pending.
+- Compiled server was launched on a temporary loopback port; four actual HTTP smoke checks passed (health, multiplication, square root and division by zero). See backend-coverage-initial.txt. Contract and engineering/design guidelines recorded. No external runtime, frontend, CI or Docker checks yet. GitHub account verified; at that earlier checkpoint, repository had not yet been created or pushed. Human validation pending.
 
 ## Next
-1. Owner creates empty repository and imports these files, then opens it in Codex.
+1. Owner opens the already imported repository in Codex. No manual ZIP import is necessary.
 2. Codex reads AGENTS.md and the contract/design, reruns backend checks and implements the complete React/TypeScript MVP, tests, integration, README and if possible Docker/CI. Exact task: docs/CODEX_PROMPT_01.md.
 3. Review evidence and screenshots; fix real issues in one targeted second pass, verify integration and reviewer access, request approval before merge and assessment submission.
 
@@ -20,3 +20,8 @@
 
 ## Planning revision — 2026-12-08
 - ChatGPT inspected the starter archive and expanded `docs/CODEX_PROMPT_01.md` to v2.0, clarifying calculator transitions, response validation, verification gates and handoff. Backend code and historical evidence are unchanged; no new test run or implementation is claimed. Codex execution remains pending.
+
+## Repository import — 2026-12-08
+- Alexandro created the private repository `AlexandroLeao/sezzle-calculator`; ChatGPT verified write access and imported the complete 15-file starter v2.0 to `main` at commit `1dc38448a572160fdaab1be48eae0f10424e37f5`. All 15 remote Git blob SHAs matched the ZIP. No backend source, design or master contract changes were made.
+- Revalidated the exact extracted source in local Linux with Go 1.23.2: `go test -count=1 -coverprofile=/tmp/sezzle-import-coverage.out ./...`, `go tool cover -func=/tmp/sezzle-import-coverage.out`, `go vet ./...`, `go build ./...` all succeeded. Coverage: calculator 96.2%, HTTP 100%, overall 80.2%. This is local evidence, not CI or frontend verification.
+- Next: execute SZ-01 in Codex using the master contract. Frontend, integration, Docker, CI, PR, owner review and submission remain pending. Keep repository private until reviewer access is explicitly approved.
