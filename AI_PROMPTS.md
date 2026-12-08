@@ -81,7 +81,7 @@ Engineering priorities: correctness, clarity, maintainability and testability be
 
 ### SZ-09 — Documentation maintenance
 
-Codex audited the repository at `a41411517943b8962b7cb3b91bca6bbdf1630d71`, corrected the active guides against source, preserved the historical artifacts and captured current screenshots from a locally running application. The maintenance work changed documentation and screenshot assets. Owner review of SZ-09 is pending. [Exact maintenance prompt](docs/SZ-09-launch.md) · [Verification](docs/VERIFICATION.md)
+Codex audited the repository at `a41411517943b8962b7cb3b91bca6bbdf1630d71`, corrected the active guides against source, preserved the historical artifacts and captured current screenshots from a locally running application. The maintenance work changed documentation and screenshot assets. The owner subsequently authorized Codex to publish and merge SZ-09 once the exact-head checks passed. The same finalization order requires remote main verification and preserves the scope of the documentation maintenance. [Exact finalization authorization](docs/SZ-09-finalization.md) [Exact maintenance prompt](docs/SZ-09-launch.md) · [Verification](docs/VERIFICATION.md)
 
 ## 3. Prompt transparency
 

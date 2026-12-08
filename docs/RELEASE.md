@@ -22,4 +22,4 @@ The owner approved the calculator generally on December 8, 2026, during the SZ-0
 | Optional Docker and automated verification | [Root Dockerfile](../Dockerfile), [Compose](../compose.yaml) and [workflow](../.github/workflows/verify.yml) |
 | AI disclosure and prompt evidence | [AI collaboration record](../AI_PROMPTS.md) |
 
-Before submitting, the owner should confirm source access for the identified reviewers. The public demo gives reviewers an application to try while source access is handled in GitHub. SZ-09 documentation changes await separate owner review.
+Before submitting, the owner should confirm source access for the identified reviewers. The public demo gives reviewers an application to try while source access is handled in GitHub. The owner authorized the SZ-09 documentation merge subject to the delivery checks. This authorization covers the documentation only. [Finalization authorization](SZ-09-finalization.md) · [Verification](VERIFICATION.md)

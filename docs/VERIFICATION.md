@@ -2,7 +2,7 @@
 
 ## SZ-09 documentation audit — December 8, 2026
 
-Local checks ran against the application at main revision `a41411517943b8962b7cb3b91bca6bbdf1630d71` with Go 1.25.5, Node.js 24.22.3, npm 11.19.1, Chromium 156.0.8078.79 and Playwright Core 1.65.2. The audit changes only documentation and screenshots. The [exact-base CI run](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48131739381) passed the backend, frontend and hosted-demo jobs. Exact-head CI on the local audit commit is NOT RUN.
+Local checks ran against the application at main revision `a41411517943b8962b7cb3b91bca6bbdf1630d71` with Go 1.25.5, Node.js 24.22.3, npm 11.19.1, Chromium 156.0.8078.79 and Playwright Core 1.65.2. The audit changes only documentation and screenshots. The [exact-base CI run](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48131739381) passed the backend, frontend and hosted-demo jobs. For final delivery, the documentation pull request and the main branch each retain revision-specific workflow results. [Verify workflow](https://github.com/AlexandroLeao/sezzle-calculator/actions/workflows/verify.yml)
 
 ### Unit checks and coverage
 
