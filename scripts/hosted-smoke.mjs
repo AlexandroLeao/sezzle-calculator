@@ -12,7 +12,7 @@ const paths = [...body.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(
 );
 assert.ok(paths.some((path) => path.endsWith(".js")), "built JS missing");
 assert.ok(paths.some((path) => path.endsWith(".css")), "built CSS missing");
-for (const path of new Set(paths)) {
+for (const path of new Set(paths.filter((path) => /\.(js|css)$/.test(path)))) {
   const response = await fetch(origin + path, {
     signal: AbortSignal.timeout(15_000),
   });
@@ -20,6 +20,14 @@ for (const path of new Set(paths)) {
   assert.match(response.headers.get("content-type"), /javascript|text\/css/);
   assert.ok((await response.arrayBuffer()).byteLength > 0, path);
 }
+assert.ok(paths.includes("/assets/favicon.png"), "favicon missing from HTML");
+const icon = await fetch(origin + "/assets/favicon.png", { signal: AbortSignal.timeout(15_000) });
+assert.equal(icon.status, 200);
+assert.match(icon.headers.get("content-type"), /^image\/png/);
+const png = Buffer.from(await icon.arrayBuffer());
+assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+assert.equal(png.readUInt32BE(16), 32);
+assert.equal(png.readUInt32BE(20), 32);
 const health = await fetch(origin + "/healthz", { signal: AbortSignal.timeout(15_000) });
 assert.equal(health.status, 200);
 assert.deepEqual(await health.json(), { status: "ok" });
@@ -57,4 +65,4 @@ const unknown = await fetch(origin + "/api/v1/unknown", {
 });
 assert.equal(unknown.status, 404);
 assert.equal((await unknown.json()).error.code, "NOT_FOUND");
-console.log("Hosted smoke passed: HTML, bundled assets, health, seven operations, two domain errors and unknown API route.");
+console.log("Hosted smoke passed: HTML, bundled assets, favicon, health, seven operations, two domain errors and unknown API route.");

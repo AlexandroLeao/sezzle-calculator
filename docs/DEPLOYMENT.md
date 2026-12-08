@@ -35,3 +35,7 @@ Before announcing a URL, confirm exact deployment SHA and live status, run hoste
 ## Initial live deployment and responsive correction
 
 Render service `sezzle-calculator` was created in the owner-confirmed workspace on the Free plan, Virginia, auto-deploy off. Initial deploy `dep-dcc46vt6e07s73bncto0` is live at https://sezzle-calculator-oxfr.onrender.com on `d30ddaca1801e4549d2c2ff8195d847f5e6a2bb1`. The push and PR workflows passed (48122245401 and 48122258084), including the actual hosted image. The owner opened the demo and reported vertical scrolling at a short desktop viewport; SZ-05 adds compact height-aware CSS and real-browser CI checks. The correction is not live until the updated deploy is verified. Current monthly quota/billing settings and HTTP health-check configuration are not independently confirmed; no paid resources requested.
+
+## SZ-06 polish
+
+The owner confirmed the corrected layout in the hosted browser and requested a minimal favicon and removal of the visible keyboard hint. The optimized PNG is served through the existing `/assets/` route; both Vite and Docker package it. No backend route change is needed. The Render service stays Free with manual deployment; the existing source branch remains the deployment source until explicitly changed. Verify the exact new commit and CI before triggering a deploy. The previous responsive version was confirmed live; new favicon verification is pending until the new deploy completes.

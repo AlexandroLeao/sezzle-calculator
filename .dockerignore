@@ -9,6 +9,9 @@
 !frontend/index.html
 !frontend/src/
 !frontend/src/**
+!frontend/public/
+!frontend/public/assets/
+!frontend/public/assets/favicon.png
 !backend/
 !backend/go.mod
 !backend/cmd/

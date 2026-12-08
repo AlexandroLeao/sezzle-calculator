@@ -2,7 +2,7 @@
 
 A responsive React and TypeScript calculator backed by a Go REST service. It supports addition, subtraction, multiplication, division, power, square root and percentage. This is an independent engineering assessment.
 
-![Desktop calculator showing 25 plus 17 equals 42](docs/screenshots/desktop.png)
+[Open the live demo](https://sezzle-calculator-oxfr.onrender.com) (Render Free; the first request after inactivity may take longer).
 
 ## Run locally
 
@@ -39,6 +39,8 @@ docker compose down
 Open `http://127.0.0.1:8088` while the stack is running. Nginx serves the static frontend and proxies API requests to the internal Go service. Compose publishes only the frontend on loopback.
 
 ## Use the calculator
+
+Keyboard shortcuts remain supported even though the visual hint was removed for a cleaner interface.
 
 | Keyboard | Action |
 | --- | --- |
@@ -85,4 +87,4 @@ See the [verification report](docs/VERIFICATION.md) for measured coverage and br
 
 ## Optional hosted demo
 
-See the [single-service deployment guide](docs/DEPLOYMENT.md) for the root Dockerfile, smoke test and Render Free settings. Local Vite and Compose workflows remain supported. No public URL is claimed until live verification.
+See the [single-service deployment guide](docs/DEPLOYMENT.md) for the root Dockerfile, smoke test and Render Free settings. Local Vite and Compose workflows remain supported. The hosted demo is available at the link above; the local setup remains the reproducible alternative.
