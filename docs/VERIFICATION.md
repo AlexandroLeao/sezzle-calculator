@@ -63,11 +63,11 @@ node scripts/smoke.mjs http://127.0.0.1:8090 http://127.0.0.1:3000
 
 ## Browser and accessibility
 
-Headless Chromium 156.0.8078.79 with Playwright Core 1.65.2 exercised all seven operations against Go at 1280×900, 360×740 and 320×640. Checks included outgoing relative requests and payloads, divide-by-zero and recovery, keyboard entry and native button activation, visible keyboard focus, 22 controls at least 44×44 CSS pixels, and no horizontal overflow with a long signed entry. The axe-core 4.14.1 scan found zero violations for its WCAG 2.0/2.1 A and AA rules after correcting two button names. The console showed only the expected HTTP 400 diagnostic. Manual screen-reader testing is pending.
+Headless Chromium 156.0.8078.79 with Playwright Core 1.65.2 exercised all seven operations against Go at 1280×900, 360×740 and 320×640. Checks included outgoing relative requests and payloads, divide-by-zero and recovery, keyboard entry and native button activation, visible keyboard focus, 22 controls at least 44×44 CSS pixels, and no horizontal overflow with a long signed entry. The axe-core 4.14.1 scan found zero violations for its WCAG 2.0/2.1 A and AA rules after correcting two button names. The console showed only the expected HTTP 400 diagnostic. A supplementary Vite check at 320 pixels verified that chaining used Go's returned intermediate result, then checked the negative-square-root error announcement, layout and axe scan. Manual screen-reader testing is pending.
 
 The same browser checks passed against the Compose build at all three viewports. Captured and inspected app-only screenshots at [1280×900](screenshots/desktop.png) and [360×740](screenshots/mobile.png).
 
 ## Compose and CI
 
 - Docker Compose config, image build, running services, HTTP smoke checks through port 8088 and project teardown were exercised. The first build hit the Cloud proxy's CA trust error. The successful build supplied the session CA as a temporary BuildKit secret with TLS verification enabled. The unprivileged Nginx image also required explicit read permissions on the copied config, which the final Dockerfile sets.
-- GitHub Actions runs the local check matrix as independent frontend and backend jobs. See the pull request checks for the exact-commit status.
+- GitHub Actions runs the local check matrix as independent frontend and backend jobs. The initial workflow surfaced a Node 20 action-runtime warning. The final action pins use Node 24. See the pull request checks for the exact-commit status.
