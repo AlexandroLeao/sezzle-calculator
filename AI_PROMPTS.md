@@ -30,5 +30,6 @@ Result: ChatGPT inspected the existing starter archive, API contract, Go impleme
 
 Result: ChatGPT verified the private repository, imported the exact v2.0 starter files into GitHub, verified Git blob hashes and reran local backend tests, coverage, vet and build. No frontend implementation or human review is claimed.
 
-## Codex
-- Prepared (not yet executed): [first implementation task (v2.0, supersedes the prepared v1)](docs/CODEX_PROMPT_01.md). Upon execution, record the exact launch message, tool, actual results and any follow-up prompts here. Do not label prepared prompts as executed until they have been used.
+## Codex — SZ-01 execution
+
+Codex used the [exact launch prompt](docs/SZ-01-launch.md) and the [Engineering Execution Contract v2.0](docs/CODEX_PROMPT_01.md). Codex implemented the React interface, calculator state transitions, API client, CSS styling, frontend tests, smoke script, Compose packaging and GitHub Actions workflow. Codex reran the original Go tests, verified the live integration and updated the documentation. See [verification evidence](docs/VERIFICATION.md) and the [handoff checkpoint](docs/CHECKPOINT.md). Candidate review is pending.

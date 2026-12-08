@@ -25,3 +25,9 @@
 - Alexandro created the private repository `AlexandroLeao/sezzle-calculator`; ChatGPT verified write access and imported the complete 15-file starter v2.0 to `main` at commit `1dc38448a572160fdaab1be48eae0f10424e37f5`. All 15 remote Git blob SHAs matched the ZIP. No backend source, design or master contract changes were made.
 - Revalidated the exact extracted source in local Linux with Go 1.23.2: `go test -count=1 -coverprofile=/tmp/sezzle-import-coverage.out ./...`, `go tool cover -func=/tmp/sezzle-import-coverage.out`, `go vet ./...`, `go build ./...` all succeeded. Coverage: calculator 96.2%, HTTP 100%, overall 80.2%. This is local evidence, not CI or frontend verification.
 - Next: execute SZ-01 in Codex using the master contract. Frontend, integration, Docker, CI, PR, owner review and submission remain pending. Keep repository private until reviewer access is explicitly approved.
+
+## SZ-01 implementation handoff — 2026-12-08
+
+- Branch `feat/calculator-mvp` started at `807ff0fa8a38b8408d2dc8936bb20aae00cf76b6`, matching the remote baseline. Codex preserved the Go source and public API contract and implemented the React keypad, typed transport, original CSS styling, frontend tests, Docker packaging, CI workflow and review documentation.
+- Go verification passed with Go 1.25.5, including 40 named subtests and 80.2% overall statement coverage. Frontend verification passed with Node.js 24.22.3 and npm 11.19.1, including 30 tests and 94.11% statement coverage. See [commands, scope and integration evidence](VERIFICATION.md).
+- Candidate review and assessment submission are pending. Active effort was not measured. Next, review the feature branch against `main` and run the two-terminal quickstart or Compose path in the [README](../README.md).
