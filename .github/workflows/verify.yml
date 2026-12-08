@@ -1,0 +1,68 @@
+name: Verify
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.25.5'
+          cache: false
+      - run: test -z "$(gofmt -l .)"
+      - run: go test -race ./...
+      - run: go test -coverprofile=coverage.out ./...
+      - run: go tool cover -func=coverage.out
+      - run: go vet ./...
+      - run: go build ./...
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run test:coverage
+      - run: npm run build
+
+  hosted-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+      - name: Build single-service demo
+        run: docker build -t calculator-demo:ci .
+      - name: Install isolated browser test tooling
+        run: npm install --prefix "$RUNNER_TEMP/calculator-browser" --no-save --package-lock=false playwright-core@1.65.2
+      - name: Verify actual image
+        run: |
+          set -eu
+          docker run --rm -d --name calculator-demo-ci -p 127.0.0.1:18088:10000 calculator-demo:ci
+          trap 'docker rm -f calculator-demo-ci >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18088/healthz; then break; fi
+            sleep 1
+          done
+          node scripts/hosted-smoke.mjs http://127.0.0.1:18088
+          PLAYWRIGHT_CORE_DIR="$RUNNER_TEMP/calculator-browser/node_modules/playwright-core" CHROME_BIN="$(command -v google-chrome)" node scripts/layout-smoke.mjs http://127.0.0.1:18088

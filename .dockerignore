@@ -1,0 +1,21 @@
+# Root demo build context: only explicitly required build files.
+**
+!Dockerfile
+!frontend/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/index.html
+!frontend/src/
+!frontend/src/**
+!backend/
+!backend/go.mod
+!backend/cmd/
+!backend/cmd/**
+!backend/internal/
+!backend/internal/**
+**/.env
+**/.env.*
+**/*.log
+**/node_modules

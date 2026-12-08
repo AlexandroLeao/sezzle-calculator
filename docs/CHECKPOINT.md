@@ -7,7 +7,7 @@
 - Statement coverage: calculator package 96.2%, HTTP package 100.0%, all Go packages 80.2% (server entrypoint main untested). See `docs/backend-coverage-initial.txt` for actual output.
 - Compiled server was launched on a temporary loopback port; four actual HTTP smoke checks passed (health, multiplication, square root and division by zero). See backend-coverage-initial.txt. Contract and engineering/design guidelines recorded. No external runtime, frontend, CI or Docker checks yet. GitHub account verified; at that earlier checkpoint, repository had not yet been created or pushed. Human validation pending.
 
-## Next
+## Historical next steps (before SZ-01)
 1. Owner opens the already imported repository in Codex. No manual ZIP import is necessary.
 2. Codex reads AGENTS.md and the contract/design, reruns backend checks and implements the complete React/TypeScript MVP, tests, integration, README and if possible Docker/CI. Exact task: docs/CODEX_PROMPT_01.md.
 3. Review evidence and screenshots; fix real issues in one targeted second pass, verify integration and reviewer access, request approval before merge and assessment submission.
@@ -25,3 +25,22 @@
 - Alexandro created the private repository `AlexandroLeao/sezzle-calculator`; ChatGPT verified write access and imported the complete 15-file starter v2.0 to `main` at commit `1dc38448a572160fdaab1be48eae0f10424e37f5`. All 15 remote Git blob SHAs matched the ZIP. No backend source, design or master contract changes were made.
 - Revalidated the exact extracted source in local Linux with Go 1.23.2: `go test -count=1 -coverprofile=/tmp/sezzle-import-coverage.out ./...`, `go tool cover -func=/tmp/sezzle-import-coverage.out`, `go vet ./...`, `go build ./...` all succeeded. Coverage: calculator 96.2%, HTTP 100%, overall 80.2%. This is local evidence, not CI or frontend verification.
 - Next: execute SZ-01 in Codex using the master contract. Frontend, integration, Docker, CI, PR, owner review and submission remain pending. Keep repository private until reviewer access is explicitly approved.
+
+## SZ-01 implementation handoff — 2026-12-08
+
+- Branch `feat/calculator-mvp` started at `807ff0fa8a38b8408d2dc8936bb20aae00cf76b6`, matching the remote baseline. Codex preserved the Go source and public API contract and implemented the React keypad, typed transport, original CSS styling, frontend tests, Docker packaging, CI workflow and review documentation.
+- Go verification passed with Go 1.25.5, including 40 named subtests and 80.2% overall statement coverage. Frontend verification passed with Node.js 24.22.3 and npm 11.19.1, including 30 tests and 94.11% statement coverage. See [commands, scope and integration evidence](VERIFICATION.md).
+- Candidate review and assessment submission are pending. Active effort was not measured. Next, review the feature branch against `main` and run the two-terminal quickstart or Compose path in the [README](../README.md).
+
+## SZ-02 independent review — 2026-12-08
+- ChatGPT reviewed PR #1 at implementation commit `d783cf25178d8d308070fe2cf7e4e744760714e5`, inspected source/configuration and actual desktop/mobile PNGs, verified both GitHub Actions runs and checked PR-job coverage logs. See [independent review](REVIEW.md). No blocking implementation defect identified in the inspected scope; no new runtime tests were run by ChatGPT.
+- This handoff is documentation-only; CI evidence belongs to the reviewed implementation commit. Check the new PR head and its own CI before merge. Candidate functional/visual acceptance, explicit merge approval, reviewer access and submission remain pending. Manual screen-reader testing remains unverified. Do not expand scope without a reproduced defect.
+
+## SZ-04 hosted demo preparation — 2026-12-08
+- Owner authorized a free hosted demo after the private Codex preview returned 403. Previous audit commit 09c98eb8729a08a012d62d1033b8f8111a7d8b9e passed push and PR CI. ChatGPT added optional Go static hosting, a separate root Dockerfile, 12 routing subtests and hosted-image smoke CI. Core arithmetic, API handler, React source and local Compose unchanged. See [deployment guide](DEPLOYMENT.md).
+- Local Go 1.23.2 race tests (52 named subtests across all packages), vet and build passed. New webui coverage 100%, overall 80.0%. Compiled HTTP listener served fixture HTML/JS, health and seven real arithmetic operations. Docker unavailable locally; real bundled image CI and live/browser verification remain pending.
+- Render workspace confirmation required. No service created, no main merge or visibility change. Confirm workspace, quota, exact-head CI and private repository access before creating one Free service. Candidate acceptance and submission pending.
+
+## SZ-05 short-viewport correction — 2026-12-08
+- Initial Render deployment `dep-dcc46vt6e07s73bncto0` is live at https://sezzle-calculator-oxfr.onrender.com on `d30ddaca1801e4549d2c2ff8195d847f5e6a2bb1`. Both CI runs for that commit passed, including the real Docker image smoke. Owner viewed the demo and requested fitting the whole calculator without vertical scrolling; screenshot indicates approximately 617 CSS px of browser content height (unconfirmed zoom). Owner explicitly authorized merge if necessary and updates.
+- Added a height-based compact CSS layout preserving 44px minimum controls, all keys, errors, keyboard hint and natural scrolling on exceptionally short/zoomed screens. No arithmetic/API changes. Added real-browser layout regression checks in hosted-image CI at 1366x617, 1280x600, 1280x900, 360x740, 320x640 and 360x400 fallback, checking initial/result/long input/error states. CI and updated Render deployment must be verified before release; candidate final functional acceptance still pending.

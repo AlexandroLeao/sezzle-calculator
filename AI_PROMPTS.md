@@ -30,5 +30,24 @@ Result: ChatGPT inspected the existing starter archive, API contract, Go impleme
 
 Result: ChatGPT verified the private repository, imported the exact v2.0 starter files into GitHub, verified Git blob hashes and reran local backend tests, coverage, vet and build. No frontend implementation or human review is claimed.
 
-## Codex
-- Prepared (not yet executed): [first implementation task (v2.0, supersedes the prepared v1)](docs/CODEX_PROMPT_01.md). Upon execution, record the exact launch message, tool, actual results and any follow-up prompts here. Do not label prepared prompts as executed until they have been used.
+## Codex — SZ-01 execution
+
+Codex used the [exact launch prompt](docs/SZ-01-launch.md) and the [Engineering Execution Contract v2.0](docs/CODEX_PROMPT_01.md). Codex implemented the React interface, calculator state transitions, API client, CSS styling, frontend tests, smoke script, Compose packaging and GitHub Actions workflow. Codex reran the original Go tests, verified the live integration and updated the documentation. See [verification evidence](docs/VERIFICATION.md) and the [handoff checkpoint](docs/CHECKPOINT.md). Candidate review is pending.
+
+## ChatGPT — SZ-02 independent review
+
+> aqui chat veja se está tudo ok e lembre de manter nosso padrão profissional de produção de engenharia de software, o que você puder adiantar te mminha autorização para realizar diretamente, e o que o codex puder fazer faça o prompt extremamente completo e profissional para ele, e o que eu puder fazer veja o passo apasso para me auxiliar, veja se esta tudo certo
+
+The user appended the Codex implementation handoff (see PR #1 and docs/VERIFICATION.md); the private preview link is not reproduced here. ChatGPT inspected the implementation and screenshots, independently checked the two GitHub Actions runs and job logs for the reviewed SHA, documented the findings in docs/REVIEW.md and clarified the pending-request interaction in README.md. No new runtime tests, source changes, candidate approval or submission are claimed in this review.
+
+## ChatGPT — SZ-04 hosted demo
+
+> chat o que você puder fazer diretamente tem minha autorização, pode executar o que for necessario apenas se certifique de seguir o padrão profissional de engenharia de software do projeto, o que você não conseguir realizar diretamente pode me passar o passo a passo, e oque fazer sentido para o codex realizar você passa o prompt completo e detalhado
+
+Context: the private preview returned 403 and the candidate requested a hosted demo. ChatGPT verified previous CI, implemented optional static hosting, Docker packaging, routing tests, hosted smoke CI and deployment documentation; ran local Go and fixture HTTP checks. Workspace confirmation and actual image/live/browser verification pending. No human implementation or approval claimed.
+
+## ChatGPT — SZ-05 short-viewport refinement
+
+> muito bom chat, podemos corrigir só para que não seja necessário rolar para baixo, que todo o conteudo já apareça na tela sem precisar rolar para baixo, veja se está tudo ok realize o que puder realizar, tem minha autorização para merge se necessario e para atualizar o que for necessário, o que eu puder fazer diretamente você me passa o passo a passo e o que o codex puder fazer você cria o prompt completo para ele executar seguindo nosso padrão profissional de engenharia de software
+
+Owner supplied a screenshot of the live application, approved its visual direction and identified vertical overflow. ChatGPT inspected the live deployment and CSS and implemented a compact height-based layout plus browser regression checks. No arithmetic change or unobserved test result claimed. Final acceptance is pending.
