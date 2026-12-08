@@ -1,36 +1,55 @@
-# Calculator API contract
+# Calculator API
 
-The Go service is the sole arithmetic authority. The React client sends operands and operations, never evaluates user expressions or falls back to local arithmetic. The API is stateless and uses JSON. During development Vite proxies `/api` and `/healthz` to the Go server; for Compose use the same-origin reverse proxy, and for the hosted root image Go serves the frontend and API together (no wildcard CORS required).
+## Endpoints
 
-## POST /api/v1/calculate
+| Method and path | Success |
+| --- | --- |
+| `GET /healthz` | HTTP 200 with `{"status":"ok"}`. Service liveness. |
+| `POST /api/v1/calculate` | HTTP 200 with a JSON object such as `{"result":48}`. |
 
-`Content-Type: application/json`. Request body limit: 4096 bytes. Exactly one JSON object; unknown fields and trailing JSON are rejected. `a` is a required finite JSON number. `b` is required for binary operations; for unary operations omit it (JSON null is treated as absent). Operation names are case-sensitive.
+API responses use `application/json; charset=utf-8` and `Cache-Control: no-store`. Method errors include the allowed method in `Allow`.
 
-| operation | operands | behavior |
-|---|---|---|
-| add | a, b | a + b |
-| subtract | a, b | a - b |
-| multiply | a, b | a × b |
-| divide | a, b | a / b; zero divisor rejected |
-| power | a, b | a raised to b; non-finite results rejected; Go math.Pow convention 0^0 = 1 |
-| sqrt | a | square root; negative input rejected |
-| percentage | a | a / 100; not contextual percentage change |
+## Calculate
 
-Example: `curl -s http://localhost:8080/api/v1/calculate -H 'Content-Type: application/json' -d '{"operation":"multiply","a":12,"b":4}'`
+Send a single JSON object with `operation`, `a` and, for binary operations, `b`. The body limit is 4,096 bytes. The media type must parse as `application/json`. Parameters such as `charset=utf-8` are accepted.
 
-200: `{"result":48}`. Error response: `{"error":{"code":"DIVISION_BY_ZERO","message":"Cannot divide by zero."}}`.
+| `operation` | Operands | Result |
+| --- | --- | --- |
+| `add` | `a`, `b` | Sum |
+| `subtract` | `a`, `b` | `a − b` |
+| `multiply` | `a`, `b` | Product |
+| `divide` | `a`, `b` | `a / b`. Zero divisor is an error. |
+| `power` | `a`, `b` | `a` raised to `b`. Go's `math.Pow` defines `0^0` as 1. |
+| `sqrt` | `a` | Square root. A negative operand is an error. |
+| `percentage` | `a` | `a / 100`. |
 
-| Status | Code | Meaning |
-|---|---|---|
-| 400 | INVALID_JSON | malformed/oversized body, wrong shape, unknown fields or trailing JSON |
-| 400 | INVALID_OPERANDS | missing or disallowed operands |
-| 400 | UNKNOWN_OPERATION | operation unsupported |
-| 400 | DIVISION_BY_ZERO | zero divisor |
-| 400 | DOMAIN_ERROR | negative square root, NaN or infinite result |
-| 405 | METHOD_NOT_ALLOWED | wrong method (Allow header) |
-| 415 | UNSUPPORTED_MEDIA_TYPE | non-JSON request |
-| 404 | NOT_FOUND | unknown route |
+Operation values are case-sensitive. A missing or null required operand is invalid. For unary operations omit `b` or send `null`. A numeric `b` on a unary operation is invalid.
 
-`GET /healthz` returns `200 {"status":"ok"}`. This is liveness only, not deployment acceptance. All API routes return JSON; optional hosted static routes serve HTML/assets or ordinary HTTP errors. No credentials, persistence or external services.
+The Go decoder rejects unknown fields, incorrect JSON types and content after the first object, except whitespace. It matches field names case-insensitively when no exact match exists and accepts duplicate known keys using standard Go decoding rules. An absent or null operation decodes as an empty string and follows the unsupported-operation path.
 
-Numbers use IEEE 754 double precision (`float64` / JavaScript number); this is a general-purpose calculator, not financial-grade decimal arithmetic. UI may format results to ~12 significant digits but should preserve the numeric response for subsequent operations. Reject NaN/infinite results. Document floating-point limitations, including 0.1+0.2.
+Operands and results use finite IEEE 754 binary64 numbers. Quoted numbers, malformed JSON numbers and overflowing JSON operands such as `1e400` fail decoding as `INVALID_JSON`. A calculation on decoded inputs that yields infinity or NaN is a `DOMAIN_ERROR`. Results equal to zero are normalized to positive zero. Decimal rounding follows binary floating-point behavior. Frontend sign editing and display formatting are presentation operations, and all seven calculations run in Go.
+
+```sh
+curl -fsS http://localhost:8080/api/v1/calculate \
+  -H 'Content-Type: application/json' \
+  -d '{"operation":"multiply","a":12,"b":4}'
+```
+
+## Errors
+
+The error envelope contains a code and message, for example `{"error":{"code":"DIVISION_BY_ZERO","message":"Cannot divide by zero."}}`.
+
+| HTTP | Code | Cause |
+| --- | --- | --- |
+| 400 | `INVALID_JSON` | Invalid, oversized or empty body, null or non-object root, unknown fields, invalid numeric encoding, or trailing content |
+| 400 | `INVALID_OPERANDS` | Required operand missing or null, or unary operation supplied a numeric `b` |
+| 400 | `UNKNOWN_OPERATION` | Unsupported operation value |
+| 400 | `DIVISION_BY_ZERO` | Division by zero, including negative zero |
+| 400 | `DOMAIN_ERROR` | Negative square root or non-finite result |
+| 404 | `NOT_FOUND` | Path not handled by the API |
+| 405 | `METHOD_NOT_ALLOWED` | Wrong method for a known API endpoint |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` | Missing, malformed or unsupported request media type |
+
+## Static client
+
+With `STATIC_DIR` set, Go requires a regular `index.html` at startup. The static handler accepts GET and HEAD at `/` and for regular files under `/assets/`. Static errors use plain text, with `Allow: GET, HEAD` for unsupported methods. Other paths reach the JSON handler, including unknown API routes and `/index.html`. With `STATIC_DIR` unset, every request reaches the API handler. Vite and Compose serve their own frontend files. [Deployment](DEPLOYMENT.md)

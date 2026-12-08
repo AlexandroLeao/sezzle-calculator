@@ -1,31 +1,25 @@
-# Release review — SZ-07
+# Assessment release
 
-**Status:** technical implementation complete; owner approved the project on December 8, 2026. Reviewer source access and assessment submission remain pending.
+The owner approved the calculator generally on December 8, 2026, during the SZ-07 closing review. This records project acceptance. Individual manual acceptance tests and manual screen-reader testing were not recorded.
 
-## Requirements traceability
+| Reference | Revision or status |
+| --- | --- |
+| Merged application and visual polish | `8e485125b043e93a085ff712790ce96aa16edca2`, [PR #2](https://github.com/AlexandroLeao/sezzle-calculator/pull/2) |
+| Main revision audited for SZ-09 | `a41411517943b8962b7cb3b91bca6bbdf1630d71`, same runtime files as the merged application |
+| Demo | Public workload checked during SZ-09. The deployment revision and source branch are the last recorded provider settings. [Deployment](DEPLOYMENT.md) |
+| Source | Private GitHub repository. Reviewer access and assessment submission remain pending. |
+
+## Requirement traceability
 
 | Requirement | Evidence |
 | --- | --- |
-| React, TypeScript preferred | frontend/src/App.tsx, frontend/package.json |
-| Backend microservice, Go preferred | backend/cmd/api/main.go |
-| REST, JSON, validation and error handling | backend/internal/httpapi; [API](API.md) |
-| Four required and three optional operations | backend/internal/calculator; keypad; hosted smoke |
-| Intuitive responsive UI | CSS Modules; six browser viewports |
-| Clean and testable code | separate state, HTTP client, handlers and engine |
-| Unit tests and coverage | [Verification](VERIFICATION.md) |
-| Setup, API examples, rationale | [README](../README.md), [Design](DESIGN.md) |
-| Optional Dockerfile | root Dockerfile, Compose, hosted-image CI |
-| Git repository and AI prompts | main; [AI disclosure](../AI_PROMPTS.md) |
-| Share repository link | Pending reviewer access and actual submission |
+| React frontend and TypeScript | [Calculator UI](../frontend/src/App.tsx) and [package manifest](../frontend/package.json) |
+| Go REST API, JSON validation and errors | [API contract](API.md) and [HTTP handler](../backend/internal/httpapi/httpapi.go) |
+| Required and optional operations | [Arithmetic engine](../backend/internal/calculator/calculator.go) and [HTTP smoke](../scripts/hosted-smoke.mjs) |
+| Responsive and keyboard-operable interface | [Design](DESIGN.md) and [browser checks](../scripts/layout-smoke.mjs) |
+| Testable state, transport and engine | [State transitions](../frontend/src/calculator.ts), [HTTP client](../frontend/src/api.ts) and [verification](VERIFICATION.md) |
+| Setup and sample API call | [README](../README.md) |
+| Optional Docker and automated verification | [Root Dockerfile](../Dockerfile), [Compose](../compose.yaml) and [workflow](../.github/workflows/verify.yml) |
+| AI disclosure and prompt evidence | [AI collaboration record](../AI_PROMPTS.md) |
 
-## Critical findings
-
-- No blocking implementation defect identified in the inspected scope; do not expand features. Stateless API, bounded JSON input, finite operands/results, cancellation, safe errors, same-origin requests and non-root hosted container are appropriate for this brief.
-- Main application commit `8e485125b043e93a085ff712790ce96aa16edca2` passed CI (48127801100). The 52 Go named subtests and 30 frontend tests are supplemented by actual HTTP and browser checks. The entrypoint is not unit-covered. Manual screen-reader testing and comprehensive security/secret-history scans are not claimed. Tree inspection found no obvious tracked credentials or generated build outputs. npm reported zero known vulnerabilities at that run.
-- Deliberate limits: float64 rather than financial-grade decimal arithmetic; sequential evaluation, not expression precedence; percentage means divide by 100; no persistence; scrolling on very short/zoomed viewports; 10-second client timeout. Original Compose/axe tests and screenshots are historical, while root image and browser layout CI reflect the final implementation.
-- Render deploy dep-dcc4i159el5s73acua80 is live on tested SHA 45cd7f61059a7af146a87217b687c9b083d5f910, merged into main above. Free plan can sleep; source branch remains feat/calculator-mvp and automatic deploy is off. Direct public HTTPS verification in the closing environment failed DNS; platform state and owner approval are observed, not a fresh independent external HTTP test.
-- Owner approved the project generally; this does not claim individual manual test results. Active effort was not measured; the suggested 2–4 hours is not represented as an observed duration.
-
-## Delivery gate
-
-The repository remains private. The public demo does not replace source access. Before submitting the repository link, grant access to identified reviewers or explicitly approve public source after considering assessment confidentiality. No source visibility change, invitations or submission made in this audit. No further Codex task required.
+Before submitting, the owner should confirm source access for the identified reviewers. The public demo gives reviewers an application to try while source access is handled in GitHub. The owner authorized the SZ-09 documentation merge subject to the delivery checks. This authorization covers the documentation only. [Finalization authorization](SZ-09-finalization.md) · [Verification](VERIFICATION.md)
