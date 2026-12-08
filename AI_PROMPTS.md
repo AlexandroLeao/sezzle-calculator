@@ -39,3 +39,9 @@ Codex used the [exact launch prompt](docs/SZ-01-launch.md) and the [Engineering 
 > aqui chat veja se está tudo ok e lembre de manter nosso padrão profissional de produção de engenharia de software, o que você puder adiantar te mminha autorização para realizar diretamente, e o que o codex puder fazer faça o prompt extremamente completo e profissional para ele, e o que eu puder fazer veja o passo apasso para me auxiliar, veja se esta tudo certo
 
 The user appended the Codex implementation handoff (see PR #1 and docs/VERIFICATION.md); the private preview link is not reproduced here. ChatGPT inspected the implementation and screenshots, independently checked the two GitHub Actions runs and job logs for the reviewed SHA, documented the findings in docs/REVIEW.md and clarified the pending-request interaction in README.md. No new runtime tests, source changes, candidate approval or submission are claimed in this review.
+
+## ChatGPT — SZ-04 hosted demo
+
+> chat o que você puder fazer diretamente tem minha autorização, pode executar o que for necessario apenas se certifique de seguir o padrão profissional de engenharia de software do projeto, o que você não conseguir realizar diretamente pode me passar o passo a passo, e oque fazer sentido para o codex realizar você passa o prompt completo e detalhado
+
+Context: the private preview returned 403 and the candidate requested a hosted demo. ChatGPT verified previous CI, implemented optional static hosting, Docker packaging, routing tests, hosted smoke CI and deployment documentation; ran local Go and fixture HTTP checks. Workspace confirmation and actual image/live/browser verification pending. No human implementation or approval claimed.

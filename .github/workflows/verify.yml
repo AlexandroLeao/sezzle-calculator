@@ -43,3 +43,23 @@ jobs:
       - run: npm test
       - run: npm run test:coverage
       - run: npm run build
+
+  hosted-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+      - name: Build single-service demo
+        run: docker build -t calculator-demo:ci .
+      - name: Verify actual image
+        run: |
+          set -eu
+          docker run --rm -d --name calculator-demo-ci -p 127.0.0.1:18088:10000 calculator-demo:ci
+          trap 'docker rm -f calculator-demo-ci >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18088/healthz; then break; fi
+            sleep 1
+          done
+          node scripts/hosted-smoke.mjs http://127.0.0.1:18088

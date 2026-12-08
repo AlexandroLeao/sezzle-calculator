@@ -82,3 +82,7 @@ node scripts/smoke.mjs  # With both local servers running on the default ports
 Go owns all arithmetic. The frontend models entry and pending operations in a pure transition function. Its typed fetch client checks response shape and keeps request cancellation separate from the keypad and original CSS design. Vitest and React Testing Library mock fetch at the transport boundary. The Go tests exercise arithmetic and HTTP handlers with `httptest`.
 
 See the [verification report](docs/VERIFICATION.md) for measured coverage and browser evidence, the [mobile screenshot](docs/screenshots/mobile.png) for the narrow-screen layout, and the [design notes](docs/DESIGN.md) and [AI disclosure](AI_PROMPTS.md) for project context. See the [independent engineering review](docs/REVIEW.md) for release acceptance status.
+
+## Optional hosted demo
+
+See the [single-service deployment guide](docs/DEPLOYMENT.md) for the root Dockerfile, smoke test and Render Free settings. Local Vite and Compose workflows remain supported. No public URL is claimed until live verification.

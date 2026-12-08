@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"io/fs"
 	"log"
 	"net/http"
 	"os"
@@ -11,6 +12,7 @@ import (
 	"time"
 
 	"github.com/AlexandroLeao/sezzle-calculator/backend/internal/httpapi"
+	"github.com/AlexandroLeao/sezzle-calculator/backend/internal/webui"
 )
 
 func main() {
@@ -18,8 +20,16 @@ func main() {
 	if port == "" {
 		port = "8080"
 	}
+	handler := httpapi.New()
+	if dir := os.Getenv("STATIC_DIR"); dir != "" {
+		assets := os.DirFS(dir)
+		if info, err := fs.Stat(assets, "index.html"); err != nil || !info.Mode().IsRegular() {
+			log.Fatal("STATIC_DIR must contain a built index.html")
+		}
+		handler = webui.New(handler, assets)
+	}
 	server := &http.Server{
-		Addr: ":" + port, Handler: httpapi.New(),
+		Addr: ":" + port, Handler: handler,
 		ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second,
 		WriteTimeout: 10 * time.Second, IdleTimeout: 60 * time.Second,
 	}
