@@ -1,0 +1,29 @@
+# AI usage disclosure
+
+AI assistance is expressly allowed in the assignment. ChatGPT was used for planning, design, generating the initial Go implementation and tests, executing local checks, and authoring the first Codex task. The candidate's review, decisions and validation should be recorded only when they have actually occurred. Do not claim independent manual authorship of AI-generated code. Exact prompts below are in the original language; keep the record accurate and append future implementation, correction and review requests.
+
+## ChatGPT — project planning and implementation prompts (actual user messages)
+
+### 1. Workflow and scope
+> ok chat, o meu plano é realizar os 2 testes primeiro e depois partiremos para o projeto, acho que ele vai ser tranquilo com base nos projetos que já desenvolvemos, gostaria de trabalhar da seguinte maneira, eu apenas gerencio o que está sendo feito, você me auxilia e gera os prompts para fazermos pelo codex, como o codex tem um limite de uso precisamos ser eficientes nos prompts para não perder tempo, e quando ele travar eu vou precisar que você realize os trabalhos, vamos seguir a base de engenharia de software profissional que já realizamos em outros projetos, o que acha?
+
+### 2. Stack and simplicity
+> chat não preciso esclarecer só pode ser uma vaga home office, mesmo que não seja vai servir de experiencia então vamos fazer sim, vamos focar em utilizar as stacks pedidas no projeto e as que você viu que a empresa costuma usar, sem prolongar nem dificultar demais o projeto
+
+### 3. Engineering and design direction
+> Perfeito chat monte nosso padrão de trabalho completo e as Stacks que serão usadas conforme o combinado e a exigência do projeto, e gostaria que o projeto tivesse um diferencial no design dele, sendo parecido com calculadoras antigas mas daremos um tom moderno ao mesmo tempo, dando um aspecto futurista com espelhamento e de um jeito moderno elegante, estou mandando as referências visuais de como quero o estilo antigo combinado com elementos modernos
+
+Four owner-provided reference images accompanied this prompt; they are not redistributed in the repository. The design interpretation is in docs/DESIGN.md.
+
+### 4. Start implementation
+> chat terminei os testes vamos iniciiar o projeto e focar para finalizar ele hoje mesmo, faça um checkup completo no planejamento e vamos iniciar, veja qual deve ser nosso primeiro passo se puder iniciar diremtamente tem minha autorização, se eu tiver que realizar diremtente pode me passar o passo a passo e se já formos utilizar o codex pode mandar o prompt extremamente detalhado e lembrando de seguirmos um padrão de produção profissional de engenharia de software
+
+Result: ChatGPT reread the original assessment requirements, checked GitHub repository availability, reviewed engineering conventions, produced the initial backend, ran its tests and wrote project instructions. See docs/CHECKPOINT.md. Candidate code review pending.
+
+### 5. Refine the Codex implementation contract
+> Chat antes de eu começar veja só se pode criar um prompt mais completo e detalhado e profissional, que seja extremamente completo e detalhado para não cometer erros e seguir o padrão profissional do projeto de engenharia de software
+
+Result: ChatGPT inspected the existing starter archive, API contract, Go implementation, engineering rules and previous task, then expanded the Codex execution contract. No new implementation or test execution is claimed in this revision.
+
+## Codex
+- Prepared (not yet executed): [first implementation task (v2.0, supersedes the prepared v1)](docs/CODEX_PROMPT_01.md). Upon execution, record the exact launch message, tool, actual results and any follow-up prompts here. Do not label prepared prompts as executed until they have been used.

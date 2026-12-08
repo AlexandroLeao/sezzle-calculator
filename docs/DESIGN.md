@@ -1,0 +1,11 @@
+# Design direction — retro-futurist calculator
+
+Original visual interpretation of owner-provided reference images (monochrome olive handheld LCD, early Macintosh calculator and menus, and a retro radio UI with pixel texture). References remain private; do not reproduce their screenshots, branding, icons or third-party assets in Git.
+
+## Visual system
+- One responsive centered device, not a dashboard or a fake operating system. Vintage calculator geometry, generous readable LCD display, four-column tactile keypad, precise spacing and restrained industrial typography.
+- Modern exterior: graphite shell, muted silver/chrome edges, very subtle gradient/reflection on the upper bezel and glass display. Suggest polished hardware through CSS highlights/inner shadows, not heavy blur, large glows or mirrored text. LCD surface can use a faint pixel grid/scanline overlay with pointer-events:none. No texture on critical text that hurts contrast.
+- Suggested tokens (adjust for measured contrast): background #171A19, shell #303634, chrome highlight #C6CDCA, LCD #B8C49A, LCD ink #243322, key #E6E9E1, key ink #222824, operator #53634D, operator ink #FFFFFF, primary #C7D6A8, primary ink #18221A. Use CSS custom properties and CSS Modules. System sans/monospace font stacks; optional local licensed font only if already available. No network fonts required.
+- Display: small expression/status line, large right-aligned readable result, overflow managed via formatting or scrolling, error announced without relying on color. Keep full numeric value internally. Example keys: AC, backspace, sqrt, %, 7–9, divide, 4–6, multiply, 1–3, subtract, sign toggle, 0, decimal, add, power, equals. Ensure power/equals are obvious. The final key arrangement is flexible; do not obscure operators or create redundant equal keys.
+- Design must feel like an elegant modern device with nostalgic LCD character. Functional polish over decoration: button pressed state, visible focus, short transitions, accessible names, reduced motion. No gratuitous animation, sound, external assets or company branding suggesting affiliation.
+- Responsive: verify 360px and typical desktop width; 320px if practical; keypad usable without horizontal scrolling. Optional local history or theme only after MVP passes, no requirement to build either today.

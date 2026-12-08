@@ -1,0 +1,15 @@
+# Local development and secrets
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+coverage.out
+*.log
+.DS_Store
+.idea/
+.vscode/
+backend/api
+backend/api.exe
+*.test

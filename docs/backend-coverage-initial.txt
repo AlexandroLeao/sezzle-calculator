@@ -1,0 +1,19 @@
+	github.com/AlexandroLeao/sezzle-calculator/backend/cmd/api		coverage: 0.0% of statements
+ok  	github.com/AlexandroLeao/sezzle-calculator/backend/internal/calculator	0.003s	coverage: 96.2% of statements
+ok  	github.com/AlexandroLeao/sezzle-calculator/backend/internal/httpapi	0.004s	coverage: 100.0% of statements
+github.com/AlexandroLeao/sezzle-calculator/backend/cmd/api/main.go:16:				main		0.0%
+github.com/AlexandroLeao/sezzle-calculator/backend/internal/calculator/calculator.go:11:	Error		0.0%
+github.com/AlexandroLeao/sezzle-calculator/backend/internal/calculator/calculator.go:13:	Calculate	100.0%
+github.com/AlexandroLeao/sezzle-calculator/backend/internal/calculator/calculator.go:57:	finite		100.0%
+github.com/AlexandroLeao/sezzle-calculator/backend/internal/httpapi/httpapi.go:28:		New		100.0%
+github.com/AlexandroLeao/sezzle-calculator/backend/internal/httpapi/httpapi.go:49:		calculate	100.0%
+github.com/AlexandroLeao/sezzle-calculator/backend/internal/httpapi/httpapi.go:76:		allow		100.0%
+github.com/AlexandroLeao/sezzle-calculator/backend/internal/httpapi/httpapi.go:85:		fail		100.0%
+github.com/AlexandroLeao/sezzle-calculator/backend/internal/httpapi/httpapi.go:89:		writeJSON	100.0%
+total:												(statements)	80.2%
+
+Actual local HTTP smoke tests (compiled binary, loopback):
+GET /healthz  -> 200 {"status": "ok"} PASS
+POST /api/v1/calculate {"operation": "multiply", "a": 12, "b": 4} -> 200 {"result": 48} PASS
+POST /api/v1/calculate {"operation": "sqrt", "a": 81} -> 200 {"result": 9} PASS
+POST /api/v1/calculate {"operation": "divide", "a": 1, "b": 0} -> 400 {"error": {"code": "DIVISION_BY_ZERO", "message": "Cannot divide by zero."}} PASS
