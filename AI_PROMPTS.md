@@ -33,3 +33,9 @@ Result: ChatGPT verified the private repository, imported the exact v2.0 starter
 ## Codex — SZ-01 execution
 
 Codex used the [exact launch prompt](docs/SZ-01-launch.md) and the [Engineering Execution Contract v2.0](docs/CODEX_PROMPT_01.md). Codex implemented the React interface, calculator state transitions, API client, CSS styling, frontend tests, smoke script, Compose packaging and GitHub Actions workflow. Codex reran the original Go tests, verified the live integration and updated the documentation. See [verification evidence](docs/VERIFICATION.md) and the [handoff checkpoint](docs/CHECKPOINT.md). Candidate review is pending.
+
+## ChatGPT — SZ-02 independent review
+
+> aqui chat veja se está tudo ok e lembre de manter nosso padrão profissional de produção de engenharia de software, o que você puder adiantar te mminha autorização para realizar diretamente, e o que o codex puder fazer faça o prompt extremamente completo e profissional para ele, e o que eu puder fazer veja o passo apasso para me auxiliar, veja se esta tudo certo
+
+The user appended the Codex implementation handoff (see PR #1 and docs/VERIFICATION.md); the private preview link is not reproduced here. ChatGPT inspected the implementation and screenshots, independently checked the two GitHub Actions runs and job logs for the reviewed SHA, documented the findings in docs/REVIEW.md and clarified the pending-request interaction in README.md. No new runtime tests, source changes, candidate approval or submission are claimed in this review.

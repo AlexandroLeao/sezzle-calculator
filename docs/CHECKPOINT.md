@@ -7,7 +7,7 @@
 - Statement coverage: calculator package 96.2%, HTTP package 100.0%, all Go packages 80.2% (server entrypoint main untested). See `docs/backend-coverage-initial.txt` for actual output.
 - Compiled server was launched on a temporary loopback port; four actual HTTP smoke checks passed (health, multiplication, square root and division by zero). See backend-coverage-initial.txt. Contract and engineering/design guidelines recorded. No external runtime, frontend, CI or Docker checks yet. GitHub account verified; at that earlier checkpoint, repository had not yet been created or pushed. Human validation pending.
 
-## Next
+## Historical next steps (before SZ-01)
 1. Owner opens the already imported repository in Codex. No manual ZIP import is necessary.
 2. Codex reads AGENTS.md and the contract/design, reruns backend checks and implements the complete React/TypeScript MVP, tests, integration, README and if possible Docker/CI. Exact task: docs/CODEX_PROMPT_01.md.
 3. Review evidence and screenshots; fix real issues in one targeted second pass, verify integration and reviewer access, request approval before merge and assessment submission.
@@ -31,3 +31,7 @@
 - Branch `feat/calculator-mvp` started at `807ff0fa8a38b8408d2dc8936bb20aae00cf76b6`, matching the remote baseline. Codex preserved the Go source and public API contract and implemented the React keypad, typed transport, original CSS styling, frontend tests, Docker packaging, CI workflow and review documentation.
 - Go verification passed with Go 1.25.5, including 40 named subtests and 80.2% overall statement coverage. Frontend verification passed with Node.js 24.22.3 and npm 11.19.1, including 30 tests and 94.11% statement coverage. See [commands, scope and integration evidence](VERIFICATION.md).
 - Candidate review and assessment submission are pending. Active effort was not measured. Next, review the feature branch against `main` and run the two-terminal quickstart or Compose path in the [README](../README.md).
+
+## SZ-02 independent review — 2026-12-08
+- ChatGPT reviewed PR #1 at implementation commit `d783cf25178d8d308070fe2cf7e4e744760714e5`, inspected source/configuration and actual desktop/mobile PNGs, verified both GitHub Actions runs and checked PR-job coverage logs. See [independent review](REVIEW.md). No blocking implementation defect identified in the inspected scope; no new runtime tests were run by ChatGPT.
+- This handoff is documentation-only; CI evidence belongs to the reviewed implementation commit. Check the new PR head and its own CI before merge. Candidate functional/visual acceptance, explicit merge approval, reviewer access and submission remain pending. Manual screen-reader testing remains unverified. Do not expand scope without a reproduced defect.

@@ -51,7 +51,7 @@ Open `http://127.0.0.1:8088` while the stack is running. Nginx serves the static
 
 Operations execute immediately from left to right. For example, `2 + 3 × 4 =` gives `20`. Pressing a binary operator twice before entering the second operand replaces it. Equals needs both operands and does nothing after a completed result. Backspace edits typed input only. The sign key edits the sign while preserving the stored precision, and a digit starts a fresh entry after a result.
 
-Typed input accepts up to 15 digits, counting zero before a decimal point. Results display up to 12 significant digits while subsequent requests use the full returned number. IEEE 754 float64 can represent `0.1 + 0.2` internally as `0.30000000000000004`, which displays as `0.3`. Percentage is division by 100, including when used on the second operand. Use a digit or AC to recover after an error. AC cancels an in-flight request, which otherwise times out after 10 seconds.
+Typed input accepts up to 15 digits, counting zero before a decimal point. Results display up to 12 significant digits while subsequent requests use the full returned number. IEEE 754 float64 can represent `0.1 + 0.2` internally as `0.30000000000000004`, which displays as `0.3`. Percentage is division by 100, including when used on the second operand. Use a digit or AC to recover after an error. AC cancels an in-flight request, which otherwise times out after 10 seconds. While a calculation is pending, other keypad and calculator keyboard actions are ignored; wait for the result before continuing a chain. This prevents conflicting or duplicate requests.
 
 ## API examples
 
@@ -81,4 +81,4 @@ node scripts/smoke.mjs  # With both local servers running on the default ports
 
 Go owns all arithmetic. The frontend models entry and pending operations in a pure transition function. Its typed fetch client checks response shape and keeps request cancellation separate from the keypad and original CSS design. Vitest and React Testing Library mock fetch at the transport boundary. The Go tests exercise arithmetic and HTTP handlers with `httptest`.
 
-See the [verification report](docs/VERIFICATION.md) for measured coverage and browser evidence, the [mobile screenshot](docs/screenshots/mobile.png) for the narrow-screen layout, and the [design notes](docs/DESIGN.md) and [AI disclosure](AI_PROMPTS.md) for project context.
+See the [verification report](docs/VERIFICATION.md) for measured coverage and browser evidence, the [mobile screenshot](docs/screenshots/mobile.png) for the narrow-screen layout, and the [design notes](docs/DESIGN.md) and [AI disclosure](AI_PROMPTS.md) for project context. See the [independent engineering review](docs/REVIEW.md) for release acceptance status.
