@@ -1,10 +1,43 @@
 # Calculator
 
-A responsive React and TypeScript calculator backed by a Go REST service. It supports addition, subtraction, multiplication, division, power, square root and percentage. This is an independent engineering assessment.
+<img src="frontend/public/assets/favicon.png" alt="" width="48" height="48" align="right">
 
-[Open the live demo](https://sezzle-calculator-oxfr.onrender.com) (Render Free; the first request after inactivity may take longer).
+A responsive, retro-futuristic calculator built with React, TypeScript and a Go REST service. Seven arithmetic operations, keyboard input, an original LCD-inspired interface and reproducible automated tests.
 
-## Run locally
+**[Live demo](https://sezzle-calculator-oxfr.onrender.com)** · [API reference](docs/API.md) · [Tests & coverage](docs/VERIFICATION.md) · [AI usage](AI_PROMPTS.md)
+
+Render Free may take about a minute to wake after inactivity. Local execution is independent of hosting. This is an independent engineering assessment, not an official Sezzle product.
+
+## Features
+
+- Four basic operations, exponentiation, square root and percentage.
+- Input validation, safe error messages, cancellation and precision-preserving chaining.
+- Responsive tactile keypad, keyboard navigation, visible focus and reduced-motion support.
+- Automated unit, HTTP and browser tests; Docker and CI.
+
+[Desktop screenshot](docs/screenshots/desktop.png) · [Mobile screenshot](docs/screenshots/mobile.png) (initial implementation; the live version has a compact layout, no visible keyboard legend and a custom favicon).
+
+## Quick start
+
+Clone the repository after obtaining access:
+
+```sh
+git clone https://github.com/AlexandroLeao/sezzle-calculator.git
+cd sezzle-calculator
+```
+
+### Docker Compose (recommended)
+
+Requires Docker with Compose v2.
+
+```sh
+docker compose up --build -d
+docker compose ps
+```
+
+Open **http://localhost:8088** while the stack is running. Nginx serves the frontend and proxies API requests to the Go container; only the frontend port is published on loopback. Stop with `docker compose down`. Optionally run `node scripts/smoke.mjs http://127.0.0.1:8088` with Node 24 installed.
+
+### Native development
 
 Use Go 1.23 or newer and Node.js 24 LTS with npm. Verification used Go 1.25.5, Node.js 24.22.3 and npm 11.19.1.
 
@@ -25,18 +58,33 @@ npm run dev
 
 Vite proxies `/api` and `/healthz` to `http://127.0.0.1:8080`. To change the API port, set `PORT` for Go and set `API_PROXY_TARGET` to the matching URL for Vite. Both are server-side settings.
 
-### Docker Compose
+## Architecture & design decisions
 
-With Docker and Compose v2, run these commands from the repository root.
-
-```sh
-docker compose up --build -d
-docker compose ps
-node scripts/smoke.mjs http://127.0.0.1:8088
-docker compose down
+```mermaid
+flowchart LR
+    UI["React UI"] --> State["Calculator state"]
+    State --> Client["Typed HTTP client"]
+    Client -->|REST / JSON| API["Go HTTP handler"]
+    API --> Engine["Arithmetic engine"]
 ```
 
-Open `http://127.0.0.1:8088` while the stack is running. Nginx serves the static frontend and proxies API requests to the internal Go service. Compose publishes only the frontend on loopback.
+| Layer | Technology |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, CSS Modules |
+| Backend | Go standard library: net/http, encoding/json, math |
+| Tests | Vitest, React Testing Library, Go testing/httptest, Chromium |
+| Delivery | Docker, Compose, Nginx, GitHub Actions, Render |
+
+Go owns arithmetic; the frontend manages input, presentation and asynchronous state. The service is stateless, without a database or authentication. Relative API URLs and same-origin hosting avoid unnecessary CORS configuration. The root Dockerfile packages the compiled frontend and Go binary in a non-root image; Compose retains separate services locally. The original visual design combines olive LCD, graphite, subtle reflections and tactile controls.
+
+```text
+frontend/           React UI, state, HTTP client and tests
+backend/cmd/api/    Service entrypoint
+backend/internal/   Arithmetic, HTTP API, static hosting
+scripts/            Integration and browser checks
+docs/               Technical documentation
+.github/workflows/  Automated verification
+```
 
 ## Use the calculator
 
@@ -81,10 +129,30 @@ The calculations return `{"result":5}`, `{"result":9}` and HTTP 400 with error c
 node scripts/smoke.mjs  # With both local servers running on the default ports
 ```
 
+Commands above use a POSIX shell; on Windows run the commands individually in the respective directories.
+
 Go owns all arithmetic. The frontend models entry and pending operations in a pure transition function. Its typed fetch client checks response shape and keeps request cancellation separate from the keypad and original CSS design. Vitest and React Testing Library mock fetch at the transport boundary. The Go tests exercise arithmetic and HTTP handlers with `httptest`.
 
 See the [verification report](docs/VERIFICATION.md) for measured coverage and browser evidence, the [mobile screenshot](docs/screenshots/mobile.png) for the narrow-screen layout, and the [design notes](docs/DESIGN.md) and [AI disclosure](AI_PROMPTS.md) for project context. See the [independent engineering review](docs/REVIEW.md) for release acceptance status.
 
-## Optional hosted demo
+## Release test results
 
-See the [single-service deployment guide](docs/DEPLOYMENT.md) for the root Dockerfile, smoke test and Render Free settings. Local Vite and Compose workflows remain supported. The hosted demo is available at the link above; the local setup remains the reproducible alternative.
+| Suite | Measured result |
+| --- | --- |
+| Go arithmetic, HTTP and static hosting | 52 named subtests; 80.0% overall statement coverage |
+| Go calculator / HTTP / static hosting | 96.2% / 100% / 100% statement coverage |
+| React / TypeScript | 30 tests; 94.11% statements, 91.78% branches, 100% functions, 97.41% lines |
+| Hosted image | Real HTTP smoke: seven operations, errors, health, assets and favicon |
+| Browser layout | 24 states across six viewport sizes, keyboard and 44px minimum targets |
+
+Verified in [main CI](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48127801100) for the merged application code. Raw coverage is reproducible with the development checks above. The Go entrypoint has no unit coverage but is exercised by the hosted-image test. Manual screen-reader testing was not performed.
+
+## Documentation
+
+- [API contract](docs/API.md) and [design rationale](docs/DESIGN.md)
+- [Test and coverage evidence](docs/VERIFICATION.md)
+- [Docker and hosting guide](docs/DEPLOYMENT.md)
+- [Final release review](docs/RELEASE.md)
+- [AI disclosure and exact prompts](AI_PROMPTS.md)
+
+AI assistance was allowed. ChatGPT prepared the Go baseline and refinements; Codex implemented the frontend and integration in one execution task. The candidate directed scope and approved the result. See the disclosure for details.

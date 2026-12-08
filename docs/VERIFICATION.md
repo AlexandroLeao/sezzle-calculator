@@ -71,3 +71,21 @@ The same browser checks passed against the Compose build at all three viewports.
 
 - Docker Compose config, image build, running services, HTTP smoke checks through port 8088 and project teardown were exercised. The first build hit the Cloud proxy's CA trust error. The successful build supplied the session CA as a temporary BuildKit secret with TLS verification enabled. The unprivileged Nginx image also required explicit read permissions on the copied config, which the final Dockerfile sets.
 - GitHub Actions runs the local check matrix as independent frontend and backend jobs. The initial workflow surfaced a Node 20 action-runtime warning. The final action pins use Node 24. See the pull request checks for the exact-commit status.
+
+## Release verification — December 8, 2026 (SZ-06)
+
+The preceding SZ-01 results are historical. The merged application at `8e485125b043e93a085ff712790ce96aa16edca2` passed all three [main CI jobs](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48127801100). ChatGPT inspected their logs during the closing audit.
+
+| Go statements | Coverage |
+| --- | ---: |
+| Calculator | 96.2% |
+| HTTP API | 100.0% |
+| Static hosting | 100.0% |
+| Server entrypoint | 0.0% |
+| Overall | 80.0% |
+
+52 named Go subtests (21 arithmetic, 19 API, 12 static hosting); race, formatting, vet and build passed. Frontend: 30 tests; 94.11% statements, 91.78% branches, 100% functions, 97.41% lines; lint, typecheck, formatting, coverage and build passed. npm install reported zero known vulnerabilities at that time, not a security certification.
+
+The actual root Docker image passed HTML/assets/favicon/health checks, all seven operations and expected errors. Chromium verified keyboard input, no visible keyboard legend and four layout states (initial, result, long signed input, error) across 1366×617, 1280×600, 1280×900, 360×740, 320×640 and 360×400; the last retains natural scrolling. All 22 keys retained at least 44×44 CSS px. See [hosted job](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48127801100/job/147695471647), [backend job](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48127801100/job/147695472136), [frontend job](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48127801100/job/147695480083).
+
+Regenerate raw coverage in backend with `go test -coverprofile=coverage.out ./...` and `go tool cover -html=coverage.out -o coverage.html`; in frontend with `npm ci` and `npm run test:coverage` (HTML and LCOV in coverage/). The original Compose and axe checks and committed screenshots are historical SZ-01 evidence, not fresh final-version checks. Manual screen-reader testing is not verified.

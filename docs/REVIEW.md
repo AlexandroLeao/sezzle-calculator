@@ -18,3 +18,7 @@ The implementation is ready for candidate acceptance review, with no mandatory c
 Before release: check the current PR head and its own CI after this documentation commit, have the candidate try the seven operations, chaining, invalid input/error recovery and keyboard/mobile interaction, then record actual approval. Manual screen-reader testing remains unverified; the configured automated scan is not a certification. Verify reviewer access separately before submitting: repository remains private. No merge, visibility change, publication, deployment or assessment submission is authorized by this review. Active effort has not been measured.
 
 If an acceptance defect is reproduced, fix only the affected behavior, add regression tests, rerun the relevant matrix and recheck exact-head CI before approval.
+
+## Superseding review
+
+The SZ-02 findings above are historical. See [release review](RELEASE.md) and the release section of [verification](VERIFICATION.md) for current owner acceptance and CI. PRs #1 and #2 were merged with owner authorization; the Free demo is live. Reviewer access and assessment submission remain pending.

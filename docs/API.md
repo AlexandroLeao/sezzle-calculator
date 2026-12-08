@@ -1,6 +1,6 @@
 # Calculator API contract
 
-The Go service is the sole arithmetic authority. The React client sends operands and operations, never evaluates user expressions or falls back to local arithmetic. The API is stateless and uses JSON. During development Vite proxies `/api` and `/healthz` to the Go server; for Docker use the same-origin reverse proxy (no wildcard CORS required).
+The Go service is the sole arithmetic authority. The React client sends operands and operations, never evaluates user expressions or falls back to local arithmetic. The API is stateless and uses JSON. During development Vite proxies `/api` and `/healthz` to the Go server; for Compose use the same-origin reverse proxy, and for the hosted root image Go serves the frontend and API together (no wildcard CORS required).
 
 ## POST /api/v1/calculate
 
@@ -31,6 +31,6 @@ Example: `curl -s http://localhost:8080/api/v1/calculate -H 'Content-Type: appli
 | 415 | UNSUPPORTED_MEDIA_TYPE | non-JSON request |
 | 404 | NOT_FOUND | unknown route |
 
-`GET /healthz` returns `200 {"status":"ok"}`. This is liveness only, not deployment acceptance. All routes return JSON. No credentials, persistence or external services.
+`GET /healthz` returns `200 {"status":"ok"}`. This is liveness only, not deployment acceptance. All API routes return JSON; optional hosted static routes serve HTML/assets or ordinary HTTP errors. No credentials, persistence or external services.
 
 Numbers use IEEE 754 double precision (`float64` / JavaScript number); this is a general-purpose calculator, not financial-grade decimal arithmetic. UI may format results to ~12 significant digits but should preserve the numeric response for subsequent operations. Reject NaN/infinite results. Document floating-point limitations, including 0.1+0.2.
