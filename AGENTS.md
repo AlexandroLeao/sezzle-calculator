@@ -22,3 +22,6 @@
 
 ## Owner-authorized SZ-04 demo exception
 - One Render Free Web Service for the calculator demonstration is authorized, subject to workspace confirmation and included quota. No database, paid resource, custom domain, other service, repository visibility change or main merge. Preserve local Compose; root Dockerfile is the separate hosted path. Verify exact-head CI and live HTTPS before claiming deployment success. See docs/DEPLOYMENT.md.
+
+## Closing state (SZ-07)
+- Implementation and hosting complete; owner approved the project. Earlier pending statuses are historical. See docs/RELEASE.md. Future changes require scoped branches from main, exact-head verification and owner authorization before merge/deploy. Source visibility and assessment submission require separate approval.

@@ -39,3 +39,7 @@ Render service `sezzle-calculator` was created in the owner-confirmed workspace 
 ## SZ-06 polish
 
 The owner confirmed the corrected layout in the hosted browser and requested a minimal favicon and removal of the visible keyboard hint. The optimized PNG is served through the existing `/assets/` route; both Vite and Docker package it. No backend route change is needed. The Render service stays Free with manual deployment; the existing source branch remains the deployment source until explicitly changed. Verify the exact new commit and CI before triggering a deploy. The previous responsive version was confirmed live; new favicon verification is pending until the new deploy completes.
+
+## Current deployment (SZ-07)
+
+Render deploy dep-dcc4i159el5s73acua80 is live at https://sezzle-calculator-oxfr.onrender.com on tested SHA 45cd7f61059a7af146a87217b687c9b083d5f910, merged at `8e485125b043e93a085ff712790ce96aa16edca2`. Main CI passed. Earlier pending statuses are historical. Free service, Virginia, manual deployment from feat/calculator-mvp retained. The application's /healthz is available in the tested image; provider health-check configuration and shared quota not independently confirmed. Direct external HTTPS from the review environment failed DNS. Owner approved the project generally. Documentation-only updates require no redeploy of identical runtime code. For future code changes, configure deployment source from main before deploying. No repository visibility change or submission.

@@ -32,7 +32,7 @@ Result: ChatGPT verified the private repository, imported the exact v2.0 starter
 
 ## Codex — SZ-01 execution
 
-Codex used the [exact launch prompt](docs/SZ-01-launch.md) and the [Engineering Execution Contract v2.0](docs/CODEX_PROMPT_01.md). Codex implemented the React interface, calculator state transitions, API client, CSS styling, frontend tests, smoke script, Compose packaging and GitHub Actions workflow. Codex reran the original Go tests, verified the live integration and updated the documentation. See [verification evidence](docs/VERIFICATION.md) and the [handoff checkpoint](docs/CHECKPOINT.md). Candidate review is pending.
+Codex used the [exact launch prompt](docs/SZ-01-launch.md) and the [Engineering Execution Contract v2.0](docs/CODEX_PROMPT_01.md). Codex implemented the React interface, calculator state transitions, API client, CSS styling, frontend tests, smoke script, Compose packaging and GitHub Actions workflow. Codex reran the original Go tests, verified the live integration and updated the documentation. See [verification evidence](docs/VERIFICATION.md) and the [handoff checkpoint](docs/CHECKPOINT.md). Candidate review was pending at this historical stage.
 
 ## ChatGPT — SZ-02 independent review
 
@@ -59,3 +59,25 @@ Owner supplied a screenshot of the live application, approved its visual directi
 > chat mas voce tem minha autorização para realizar diretamente veja o que faz sentido realizarmos de fato
 
 ChatGPT image generation produced the approved calculator icon. ChatGPT optimized the supplied image to a 32×32 transparent PNG, removed the visible hint while preserving keyboard functionality, updated packaging, HTTP/browser checks and documentation. No Codex execution for this change and no new human implementation claimed. Actual CI and deployment results will be linked in the PR.
+
+## ChatGPT — additional project prompts recovered during final review
+
+> chat não consigo abrir a calculadora para ver
+
+> chat acho melhor na verdade hospedarmos o projeto em algum lugar não seria melhor? ou não faz sentido?gar por exemplo?
+
+> Confirmo o workspace My Workspace do Render e autorizo a criação de um único Web Service Free para a calculadora, sem recursos pagos. Confira o CI mais recente e prossiga com o deployment e as validações.
+
+The first included an access-denied screenshot; the next two motivated and authorized free hosting. Screenshots and internal preview URLs are not redistributed.
+
+### Image generation — favicon
+
+> Create a clean favicon/logo asset for the calculator project. Image A is a screenshot of the current app and is a style/color reference only. Design a small, professional, minimal pixel-art calculator icon that matches the project’s visual identity: dark graphite body, soft olive-green LCD display, subtle retro-futuristic feel, modern and elegant, very simple and recognizable at tiny sizes. Keep it square, centered, with crisp pixel-art geometry, minimal shading, and no text. Make it look like a tiny calculator with a simple screen and a few understated buttons, using the same muted green and charcoal palette inspired by Image A. Output as a standalone favicon-ready icon on a transparent background.
+
+The resulting icon was optimized to 32×32 PNG. Original references and internal asset paths are omitted.
+
+## ChatGPT — SZ-07 closing review
+
+> chat por mim está tudo ok, pode dar merge se for necessário vou pedir só que faça um checkup completo tem minha autorização para ver diretamente no github e o que for necessário, veja se conseguimos implementar tudo o que foi pedido no desafio do projeto, se está tudo ok se a documentação está correta, se o readme está ok se está em um padrão profissional e moderno baseado em readmes reais, a questão do prompt só utilizamos um veja se está tudo ok com isso, faça uma analise completa e minuciosa e critica do projeto e se estiver tudo ok podemos finalizar
+
+ChatGPT reread the assessment, inspected source and tests, verified main CI and Render state, reviewed README organization against real project READMEs and GitHub documentation, and updated reviewer documentation. Candidate gave general approval; no invented manual test results or effort duration. One Codex execution task was reported by the candidate, with its exact launch prompt and referenced contract preserved. Contingency prompts proposed but not executed are not presented as actual executions. No further Codex task, source publication or submission.
