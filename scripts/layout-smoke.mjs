@@ -24,12 +24,25 @@ try {
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
       await page.goto(origin, { waitUntil: 'networkidle' });
+      assert.equal(await page.locator('main > p, main kbd').count(), 0);
+      const favicon = await page.locator('link[rel="icon"]').getAttribute('href');
+      assert.equal(favicon, '/assets/favicon.png');
+      const icon = await page.request.get(origin + favicon);
+      assert.equal(icon.status(), 200);
+      assert.match(icon.headers()['content-type'], /^image\/png/);
+      assert.equal((await icon.body()).readUInt32BE(16), 32);
+      assert.equal((await icon.body()).readUInt32BE(20), 32);
+      await page.keyboard.type('2+3');
+      await page.keyboard.press('Enter');
+      await page.getByLabel('Display').getByText('5', { exact: true }).waitFor({ timeout: 15000 });
+      await page.keyboard.press('Escape');
+      await page.getByLabel('Display').getByText('0', { exact: true }).waitFor({ timeout: 15000 });
       const press = async (name) => page.getByRole('button', { name, exact: true }).click();
       const inspect = async (state) => {
         const layout = await page.evaluate(() => {
           const root = document.scrollingElement;
           const keys = [...document.querySelectorAll('button')].map((key) => key.getBoundingClientRect());
-          const hint = document.querySelector('main > p').getBoundingClientRect();
+          const device = document.querySelector('main > section').getBoundingClientRect();
           return {
             scrollHeight: root.scrollHeight,
             scrollWidth: root.scrollWidth,
@@ -38,7 +51,7 @@ try {
             keyCount: keys.length,
             minKeyHeight: Math.min(...keys.map((r) => r.height)),
             minKeyWidth: Math.min(...keys.map((r) => r.width)),
-            bottom: Math.max(hint.bottom, ...keys.map((r) => r.bottom)) + window.scrollY,
+            bottom: Math.max(device.bottom, ...keys.map((r) => r.bottom)) + window.scrollY,
           };
         });
         assert.equal(layout.keyCount, 22);

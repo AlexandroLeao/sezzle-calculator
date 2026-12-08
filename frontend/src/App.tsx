@@ -251,9 +251,6 @@ export default function App() {
           ))}
         </div>
       </section>
-      <p className={styles.hint}>
-        Keyboard <kbd>0–9</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd>
-      </p>
     </main>
   );
 }

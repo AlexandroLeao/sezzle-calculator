@@ -4,7 +4,6 @@
   justify-items: center;
   align-content: center;
   padding: 28px 14px 20px;
-  gap: 17px;
   background:
     radial-gradient(ellipse at 50% 35%, #383f39, transparent 63%),
     repeating-linear-gradient(90deg, #0000 0 31px, #fff02505 32px),
@@ -192,21 +191,6 @@
   transform: translateY(2px);
 }
 
-.hint {
-  margin: 0;
-  font-size: 0.73rem;
-  color: #c2cbc0;
-}
-
-.hint kbd {
-  font-family: var(--mono);
-  margin-inline-start: 3px;
-  padding: 2px 4px;
-  border: 1px solid #667166;
-  border-radius: 3px;
-  color: #edf2e9;
-}
-
 .srOnly {
   position: absolute;
   width: 1px;
@@ -229,7 +213,6 @@
 @media (max-height: 740px) {
   .stage {
     padding-block: 12px;
-    gap: 10px;
   }
 
   .device {
