@@ -1,10 +1,10 @@
-# Calculator
+# CalcCore
 
-A retro-futuristic calculator with a responsive React and TypeScript keypad and a stateless Go REST API. It supports addition, subtraction, multiplication, division, power, square root and percentage.
+CalcCore is an independent portfolio project: a retro-futuristic calculator with a responsive React and TypeScript keypad and a stateless Go REST API. It supports addition, subtraction, multiplication, division, power, square root and percentage.
 
-[Try the live demo](https://sezzle-calculator-oxfr.onrender.com). The Render Free service can take about a minute to wake after inactivity. Local setup works independently of the demo.
+[Try the original live demo](https://sezzle-calculator-oxfr.onrender.com). The Render Free service can take about a minute to wake after inactivity. Local setup works independently of the demo.
 
-![Calculator showing 25 + 17 = 42 on an olive LCD](docs/screenshots/calculator-desktop.jpg)
+![Original assessment-era calculator showing 25 + 17 = 42 on an olive LCD](docs/screenshots/calculator-desktop.jpg)
 
 [Mobile screenshot](docs/screenshots/calculator-mobile.jpg)
 
@@ -91,4 +91,4 @@ With both development servers running on the default ports, run `node scripts/sm
 - [Release acceptance and assessment delivery](docs/RELEASE.md)
 - [AI contributions and exact prompt evidence](AI_PROMPTS.md)
 
-This independent assessment was developed with disclosed AI assistance and owner direction.
+Originally created for a technical assessment, CalcCore retains the historical assessment records and AI-assistance disclosure. The portfolio identity does not change the original assessment revision or claim a new implementation. Developed with disclosed AI assistance and owner direction.
