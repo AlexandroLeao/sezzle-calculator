@@ -1,4 +1,6 @@
-# Calculator API
+# CalcCore API
+
+The portfolio rename does not change the existing HTTP contract.
 
 ## Endpoints
 
