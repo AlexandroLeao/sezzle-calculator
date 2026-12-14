@@ -6,7 +6,7 @@ assert.equal(html.status, 200);
 assert.match(html.headers.get("content-type"), /^text\/html/);
 assert.match(html.headers.get("content-security-policy"), /default-src 'self'/);
 const body = await html.text();
-assert.match(body, /<title>Calculator<\/title>/);
+assert.match(body, /<title>CalcCore<\/title>/);
 const paths = [...body.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(
   (match) => match[1],
 );
