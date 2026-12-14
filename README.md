@@ -2,11 +2,11 @@
 
 CalcCore is an independent portfolio project: a retro-futuristic calculator with a responsive React and TypeScript keypad and a stateless Go REST API. It supports addition, subtraction, multiplication, division, power, square root and percentage.
 
-[Try the original live demo](https://sezzle-calculator-oxfr.onrender.com). The Render Free service can take about a minute to wake after inactivity. Local setup works independently of the demo.
+[Try the original live demo](https://sezzle-calculator-oxfr.onrender.com). The Render Free service can take about a minute to wake after inactivity. The deployed assessment build still uses the previous Calculator title; the CalcCore build is available from `main` and can be run locally. Local setup works independently of the demo.
 
 ![Original assessment-era calculator showing 25 + 17 = 42 on an olive LCD](docs/screenshots/calculator-desktop.jpg)
 
-[Mobile screenshot](docs/screenshots/calculator-mobile.jpg)
+[Original mobile screenshot](docs/screenshots/calculator-mobile.jpg)
 
 ## Getting started
 
@@ -87,6 +87,9 @@ From the repository root in a POSIX shell, run the Go and frontend tests. The su
 With both development servers running on the default ports, run `node scripts/smoke.mjs` from the root for HTTP checks. The latest local audit passed 52 named Go subtests and 30 frontend tests, with 80.0% and 94.11% statement coverage respectively. [Full verification commands and evidence](docs/VERIFICATION.md)
 
 ## Project records
+
+- [Preserved assessment-ready source (December 8, 2026)](https://github.com/AlexandroLeao/sezzle-calculator/tree/4dd8c3bd5841e68692bee49c4b287ae05e1c10ef)
+- [CalcCore identity change (PR #7)](https://github.com/AlexandroLeao/sezzle-calculator/pull/7)
 
 - [Release acceptance and assessment delivery](docs/RELEASE.md)
 - [AI contributions and exact prompt evidence](AI_PROMPTS.md)

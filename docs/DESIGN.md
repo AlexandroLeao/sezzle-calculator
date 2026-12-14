@@ -1,6 +1,8 @@
-# Implemented design
+# CalcCore — implemented design
 
 The [original SZ-01 brief](CODEX_PROMPT_01.md) called for vintage calculator geometry, an olive LCD and restrained metallic reflections. The implementation uses CSS Modules for the graphite shell, brushed highlights, scanline overlay and tactile keys. Shared tokens in [global.css](../frontend/src/global.css) set the background to `#171a19`, LCD to `#b8c49a` and LCD ink to `#243322`. The visible keyboard legend was removed in SZ-06. Keyboard controls remain available, and the browser loads a 32×32 pixel-art favicon.
+
+The December 14 portfolio branding changes the visible heading and browser title to CalcCore without redesigning the device. Previously captured screenshots depict the original title; updated visual evidence is pending.
 
 ## Calculator state
 

@@ -1,4 +1,6 @@
-# Assessment release
+# Assessment release (historical)
+
+This page preserves the December 8 assessment review. Its submission status is as of that review, not a current recruitment status. The [assessment-ready revision](https://github.com/AlexandroLeao/sezzle-calculator/tree/4dd8c3bd5841e68692bee49c4b287ae05e1c10ef) is also retained on `archive/sezzle-assessment-2026-12-08`. On December 14, the owner authorized the independent CalcCore identity; [PR #7](https://github.com/AlexandroLeao/sezzle-calculator/pull/7) was merged after successful CI. This is a portfolio branding change, not a revision of the original assessment requirements or delivery record.
 
 The owner approved the calculator generally on December 8, 2026, during the SZ-07 closing review. Individual manual acceptance tests and manual screen-reader testing were not recorded. The original technical assessment email was rechecked on December 8: the requirements below cover its requested deliverables, including AI prompt disclosure. The company requests a repository link and submission through its designated assessment form; public hosting and public repository visibility are not mandatory.
 
