@@ -201,7 +201,7 @@ export default function App() {
     <main ref={stage} className={styles.stage}>
       <section className={styles.device} aria-labelledby="calculator-title">
         <header className={styles.header}>
-          <h1 id="calculator-title">Calculator</h1>
+          <h1 id="calculator-title">CalcCore</h1>
           <div className={styles.grille} aria-hidden="true" />
         </header>
         <div className={styles.bezel}>
