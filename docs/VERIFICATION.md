@@ -1,5 +1,11 @@
 # Verification
 
+## CalcCore branding verification — December 14, 2026
+
+[PR #7](https://github.com/AlexandroLeao/sezzle-calculator/pull/7) changed the README, visible heading, browser title, frontend package metadata and hosted smoke assertion. The [pull request CI](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/49337843212) and [branch push CI](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/49337802177) at `dc295806c84b3293d4d3555166d7c621671223d5` completed successfully. The pull request run passed all three jobs: Go race/coverage/vet/build, frontend lint/typecheck/format/tests/coverage/build, and the Docker image HTTP/browser checks. Merged as `f324c9b5b9355f49336da216400fd2e5f10b0290`.
+
+The earlier results and screenshots below describe the original assessment-era revisions. They are retained as historical evidence, not new screenshot captures or fresh coverage measurements for the portfolio brand. The existing Render service has not been redeployed; for reproducing the original title-sensitive hosted checks, use the [assessment-ready source](https://github.com/AlexandroLeao/sezzle-calculator/tree/4dd8c3bd5841e68692bee49c4b287ae05e1c10ef).
+
 ## Submission-readiness review — December 8, 2026
 
 The [main CI run](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48137751732) at `c4ab0fe7aea3c6ea8cf979d94c4976c273aef4dd` passed all three jobs. Logs confirm 30 frontend tests, unchanged coverage figures below, successful Go race tests, formatting, vet and builds, and zero npm vulnerabilities reported at install time. The actual single-service Docker image passed the HTTP smoke test (all seven operations and expected errors) and Chromium layout checks across six viewports and four states. [Backend](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48137751732/job/147730733632) · [Frontend](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48137751732/job/147730733840) · [Hosted image](https://github.com/AlexandroLeao/sezzle-calculator/actions/runs/48137751732/job/147730733113)
