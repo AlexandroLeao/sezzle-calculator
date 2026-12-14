@@ -1,4 +1,4 @@
-# Running and hosting Calculator
+# Running and hosting CalcCore
 
 | Path | Frontend | API | Default entry point |
 | --- | --- | --- | --- |
@@ -24,10 +24,10 @@ For diagnosis with a locally built frontend, Go can serve `frontend/dist` throug
 
 ## Existing Render demo
 
-The [public demonstration](https://sezzle-calculator-oxfr.onrender.com) is separate from the private source repository. The Free tier can sleep after inactivity and take about a minute to wake. [Render Free documentation](https://render.com/docs/free)
+The [public demonstration](https://sezzle-calculator-oxfr.onrender.com) still serves the original assessment-era build. The source repository is public. The CalcCore rename on `main` has not been deployed to this service. The Free tier can sleep after inactivity and take about a minute to wake. [Render Free documentation](https://render.com/docs/free)
 
 On December 8, 2026, a read-only Render check confirmed deployment `dep-dcc4i159el5s73acua80` was live at `45cd7f61059a7af146a87217b687c9b083d5f910`. The service uses the Free Docker plan in Virginia, builds from the repository root, tracks `feat/calculator-mvp`, and has auto-deploy disabled. No custom health-check path is configured; `/healthz` remains available. The public page and health endpoint were independently reachable during the submission-readiness review. A Git comparison against `c4ab0fe7aea3c6ea8cf979d94c4976c273aef4dd` showed only documentation and screenshot changes since the deployed revision. The shared Free-tier quota was not checked.
 
-Future authorized application deploys should use the reviewed `main` revision and confirm CI, the live deploy SHA and external HTTP behavior. Changes limited to documentation do not require rebuilding or deploying unchanged runtime code.
+For a future portfolio deployment, use the reviewed `main` revision and confirm CI, the live deploy SHA and external HTTP behavior. Preserve the original demo until a replacement or migration is explicitly approved. The current hosted smoke script expects the CalcCore title; use the [preserved assessment revision](https://github.com/AlexandroLeao/sezzle-calculator/tree/4dd8c3bd5841e68692bee49c4b287ae05e1c10ef) for title-sensitive verification of the original demo. Changes limited to documentation do not require rebuilding or deploying unchanged runtime code.
 
 [Historical provisioning and rollout record](https://github.com/AlexandroLeao/sezzle-calculator/blob/a41411517943b8962b7cb3b91bca6bbdf1630d71/docs/DEPLOYMENT.md) · [Release and reviewer access](RELEASE.md)
